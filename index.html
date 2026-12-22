@@ -470,9 +470,144 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
   .js .reveal{opacity:1;transform:none;transition:none}
   .wa-float,.faq-item summary::after,.burger i{transition:none}
 }
+
+/* ---------- Polish + Apple-style motion (v6) ---------- */
+::selection{background:rgba(14,122,69,.22)}
+html{scroll-padding-top:76px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#c7c7cc;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#aeaeb2}
+::-webkit-scrollbar-track{background:transparent}
+#progressBar{position:fixed;top:0;left:0;right:0;height:2px;z-index:90;background:var(--green);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+[dir="rtl"] #progressBar{transform-origin:100% 50%}
+header{transition:background .35s,box-shadow .35s}
+header.scrolled{background:rgba(251,251,253,.92);box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.06)}
+.nav{transition:height .35s cubic-bezier(.28,.11,.32,1)}
+header.scrolled .nav{height:48px}
+.logo-mark{transition:transform .35s cubic-bezier(.28,.11,.32,1)}
+.logo:hover .logo-mark{transform:scale(1.08) rotate(-4deg)}
+
+/* Nav items + mega menu */
+nav.links{align-items:stretch;height:100%}
+.nav-item{display:flex;align-items:center}
+.nav-link{position:relative}
+.nav-link::after{content:"";position:absolute;left:2px;right:2px;bottom:9px;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transform-origin:50% 50%;transition:transform .35s cubic-bezier(.28,.11,.32,1)}
+.nav-item:hover .nav-link::after,.nav-item:focus-within .nav-link::after,.nav-link.active::after{transform:scaleX(1)}
+.nav-link.active{color:#000;font-weight:600}
+.mega{position:absolute;top:calc(100% - 1px);left:0;right:0;background:rgba(251,251,253,.97);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 32px 48px rgba(0,0,0,.10);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .38s cubic-bezier(.28,.11,.32,1),transform .38s cubic-bezier(.28,.11,.32,1),visibility 0s linear .38s}
+.nav-item:hover .mega,.nav-item:focus-within .mega,.nav-item.open .mega{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .38s cubic-bezier(.28,.11,.32,1),transform .38s cubic-bezier(.28,.11,.32,1)}
+.mega-inner{max-width:1024px;margin:0 auto;padding:38px 22px 46px;display:grid;grid-template-columns:280px 1fr;gap:24px 56px}
+.mega-label{display:block;font-size:13px;font-weight:600;color:var(--gray-2);margin-bottom:10px}
+.mega-title{font-size:32px;font-weight:700;letter-spacing:-.024em;line-height:1.12;color:var(--ink)}
+.mega-title .dim{color:var(--gray-2)}
+.mega-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;align-content:start}
+.mega-links.one-col{grid-template-columns:1fr;max-width:460px}
+.nav-item .mega a{display:block;padding:11px 14px;border-radius:14px;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .45s cubic-bezier(.28,.11,.32,1),transform .45s cubic-bezier(.28,.11,.32,1),background .2s}
+.nav-item:hover .mega a,.nav-item:focus-within .mega a,.nav-item.open .mega a{opacity:1;transform:none;transition-delay:calc(50ms + var(--i,0)*45ms),calc(50ms + var(--i,0)*45ms),0s}
+.mega a:hover{background:rgba(0,0,0,.045);text-decoration:none}
+.mega a b{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:600;letter-spacing:-.014em}
+.mega a b .chev{color:var(--green);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}
+.mega a:hover b .chev,.mega a:focus-visible b .chev{opacity:1;transform:none}
+[dir="rtl"] .mega a b .chev{transform:scaleX(-1) translateX(-4px)}
+[dir="rtl"] .mega a:hover b .chev{transform:scaleX(-1)}
+.mega a span.desc{display:block;margin-top:2px;font-size:13.5px;color:var(--gray);line-height:1.45}
+.mega-head{opacity:0;transform:translateY(12px);transition:opacity .45s cubic-bezier(.28,.11,.32,1),transform .45s cubic-bezier(.28,.11,.32,1)}
+.nav-item:hover .mega-head,.nav-item:focus-within .mega-head,.nav-item.open .mega-head{opacity:1;transform:none}
+.nav-cta{transition:background .2s,transform .18s}
+.nav-cta:active{transform:scale(.96)}
+
+/* Language menu entrance */
+.lang-menu{transform-origin:top right}
+[dir="rtl"] .lang-menu{transform-origin:top left}
+.lang-wrap.open .lang-menu{animation:menuIn .32s cubic-bezier(.28,.11,.32,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+
+/* Mobile menu: full-screen Apple-style */
+@media(max-width:980px){
+  .nav-item-cta{display:none}
+  .nav{position:relative;z-index:2}
+  .mobile-menu{display:none;position:absolute;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:1;background:rgba(251,251,253,.96);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);padding:78px 28px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;overscroll-behavior:contain}
+  body.menu-open .mobile-menu{display:block;animation:menuFade .42s cubic-bezier(.28,.11,.32,1)}
+  @keyframes menuFade{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  body.menu-open{overflow:hidden}
+  .mobile-menu .m-item{opacity:0;transform:translateY(16px)}
+  body.menu-open .mobile-menu .m-item{animation:fadeUp .55s cubic-bezier(.28,.11,.32,1) forwards;animation-delay:calc(60ms + var(--i,0)*55ms)}
+  .m-acc{border-bottom:1px solid var(--line-soft)}
+  .m-acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);font-size:24px;font-weight:600;letter-spacing:-.02em;padding:16px 2px;min-height:56px}
+  .m-acc summary::-webkit-details-marker{display:none}
+  .m-acc summary::after{content:"+";font-size:26px;font-weight:300;color:var(--gray-2);transition:transform .3s cubic-bezier(.28,.11,.32,1)}
+  .m-acc[open] summary::after{transform:rotate(45deg)}
+  .m-sub{padding:2px 2px 16px}
+  .m-acc[open] .m-sub{animation:fadeUp .4s cubic-bezier(.28,.11,.32,1)}
+  .mobile-menu .m-sub a{display:block;font-size:17px;font-weight:400;color:var(--gray);padding:9px 2px;border-bottom:none;min-height:42px}
+  .mobile-menu .m-sub a:active{color:var(--green)}
+  .mobile-menu a.nav-cta{margin-top:26px}
+}
+@media(min-width:981px){.mobile-menu{display:none!important}}
+
+/* Hero entrance + pack motion */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .eyebrow,.hero h1,.hero p.lead,.hero-ctas,.hero-note{animation:fadeUp .95s cubic-bezier(.28,.11,.32,1) both}
+.hero h1{animation-delay:.08s}
+.hero p.lead{animation-delay:.2s}
+.hero-ctas{animation-delay:.32s}
+.hero-note{animation-delay:.42s}
+.packs{will-change:transform;transform-style:preserve-3d}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.tin{animation:floaty 7s ease-in-out infinite}
+.boxpack{animation:floaty 7s ease-in-out -3.5s infinite}
+
+/* Reveal stagger + card/button micro-interactions */
+.js .reveal{transition-delay:var(--d,0ms)}
+.js .card.reveal.in:hover,.js .oem-panel.reveal.in:hover{transform:translateY(-6px)}
+.card,.oem-panel{transition:box-shadow .45s cubic-bezier(.28,.11,.32,1)}
+.card:hover{box-shadow:0 24px 48px rgba(0,0,0,.10)}
+.oem-panel:hover{box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.spec-row.reveal{transform:translateY(16px)}
+.js .spec-row.reveal.in{transform:none}
+.spec-row{transition:background .25s}
+.spec-row:hover{background:rgba(0,0,0,.018)}
+.btn{transition:background .2s,transform .18s cubic-bezier(.28,.11,.32,1),box-shadow .25s}
+.btn:hover{box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.btn:active{transform:scale(.97)}
+.link-cta .chev,.card .ask .chev{display:inline-block;transition:transform .25s cubic-bezier(.28,.11,.32,1)}
+.link-cta:hover .chev,.card .ask:hover .chev{transform:translateX(4px)}
+[dir="rtl"] .link-cta:hover .chev,[dir="rtl"] .card .ask:hover .chev{transform:scaleX(-1) translateX(4px)}
+.link-cta:hover,.card .ask:hover{text-decoration:none}
+.step,.why-item{transition:transform .45s cubic-bezier(.28,.11,.32,1)}
+.step:hover,.why-item:hover{transform:translateY(-4px)}
+.trust{transition:transform .45s cubic-bezier(.28,.11,.32,1)}
+.trust:hover{transform:translateY(-3px)}
+
+/* FAQ + form */
+.faq-item .a{overflow:hidden}
+.faq-item summary{transition:color .2s}
+.faq-item summary:hover{color:var(--green)}
+.field label{transition:color .2s}
+.field:focus-within label{color:var(--green)}
+input,select,textarea{transition:border-color .2s,background .2s,box-shadow .25s}
+footer li a{transition:color .2s,transform .25s cubic-bezier(.28,.11,.32,1)}
+footer li a:hover{transform:translateX(3px);text-decoration:none}
+[dir="rtl"] footer li a:hover{transform:translateX(-3px)}
+
+/* Back to top */
+#backTop{position:fixed;inset-inline-end:20px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);box-shadow:0 8px 24px rgba(0,0,0,.14);cursor:pointer;display:none;place-items:center;color:var(--ink)}
+#backTop.show{display:grid;animation:backIn .35s cubic-bezier(.28,.11,.32,1)}
+@keyframes backIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#backTop:hover{transform:translateY(-2px)}
+#backTop:active{transform:scale(.94)}
+
+@media(prefers-reduced-motion:reduce){
+  .hero .eyebrow,.hero h1,.hero p.lead,.hero-ctas,.hero-note,.tin,.boxpack,.lang-wrap.open .lang-menu,body.menu-open .mobile-menu .m-item,.m-acc[open] .m-sub{animation:none!important}
+  .hero .eyebrow,.hero h1,.hero p.lead,.hero-ctas,.hero-note{opacity:1}
+  .mobile-menu .m-item{opacity:1;transform:none}
+  .mega,.mega a,.mega-head,.mobile-menu,.nav,#backTop,.card,.oem-panel,.btn,.step,.why-item,.trust,footer li a{transition:none!important}
+  .mega a,.mega-head{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<div id="progressBar" aria-hidden="true"></div>
 
 <header>
   <div class="wrap-wide nav">
@@ -481,14 +616,62 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <b>Shawn Sourcing</b>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#products">Products</a>
-      <a href="#oem">OEM Private Label</a>
-      <a href="#markets">Markets</a>
-      <a href="#process">How It Works</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
+      <div class="nav-item"><a class="nav-link" data-spy="products" href="#products">Products</a>
+        <div class="mega"><div class="mega-inner"><div class="mega-head"><span class="mega-label">Products</span><div class="mega-title">Packed for your market.</div></div><div class="mega-links">
+          <a href="#product-whole" style="--i:0"><b>Whole Goat Milk Powder <span class="chev" aria-hidden="true">›</span></b><span class="desc">Tins: 400 g / 800 g / 1 kg</span></a>
+          <a href="#product-formulated" style="--i:1"><b>Formulated Goat Milk Powder <span class="chev" aria-hidden="true">›</span></b><span class="desc">Sachets: 20 g / 25 g</span></a>
+          <a href="#oem" style="--i:2"><b>OEM Private Label <span class="chev" aria-hidden="true">›</span></b><span class="desc">Your brand on tins, boxes &amp; sachets</span></a>
+          <a href="#sourcing" style="--i:3"><b>China Sourcing Service <span class="chev" aria-hidden="true">›</span></b><span class="desc">3C, Toys &amp; Home Goods</span></a>
+        </div></div></div>
+      </div>
+      <div class="nav-item"><a class="nav-link" data-spy="oem" href="#oem">OEM Private Label</a>
+        <div class="mega"><div class="mega-inner"><div class="mega-head"><span class="mega-label">OEM / Private Label</span><div class="mega-title">Decide the brand first.</div></div><div class="mega-links">
+          <a href="#oem-steps" style="--i:0"><b>How private label works <span class="chev" aria-hidden="true">›</span></b><span class="desc">Brand &amp; pack plan</span></a>
+          <a href="#oem-why" style="--i:1"><b>Registration documents <span class="chev" aria-hidden="true">›</span></b><span class="desc">Document package for local registration</span></a>
+          <a href="#faq-moq" style="--i:2"><b>Low-MOQ trial options <span class="chev" aria-hidden="true">›</span></b><span class="desc">Start small, scale on repeat orders</span></a>
+          <a href="#contact" style="--i:3"><b>Send Inquiry <span class="chev" aria-hidden="true">›</span></b><span class="desc">Get FOB prices</span></a>
+        </div></div></div>
+      </div>
+      <div class="nav-item"><a class="nav-link" data-spy="markets" href="#markets">Markets</a>
+        <div class="mega"><div class="mega-inner"><div class="mega-head"><span class="mega-label">Markets we serve</span><div class="mega-title">Built for importers <span class="dim">in three markets.</span></div></div><div class="mega-links one-col">
+          <a href="#market-ph" style="--i:0"><b>Philippines <span class="chev" aria-hidden="true">›</span></b><span class="desc">FDA LTO / CPR held by your local importer</span></a>
+          <a href="#market-ng" style="--i:1"><b>Nigeria <span class="chev" aria-hidden="true">›</span></b><span class="desc">NAFDAC registration held by your local importer</span></a>
+          <a href="#market-vn" style="--i:2"><b>Vietnam <span class="chev" aria-hidden="true">›</span></b><span class="desc">Local registration via your importer</span></a>
+        </div></div></div>
+      </div>
+      <div class="nav-item"><a class="nav-link" data-spy="process" href="#process">How It Works</a>
+        <div class="mega"><div class="mega-inner"><div class="mega-head"><span class="mega-label">How ordering works</span><div class="mega-title">Inquiry to shipment. <span class="dim">Six steps.</span></div></div><div class="mega-links">
+          <a href="#step-1" style="--i:0"><b>Inquiry &amp; quotation <span class="chev" aria-hidden="true">›</span></b><span class="desc">Get FOB prices</span></a>
+          <a href="#step-2" style="--i:1"><b>Samples <span class="chev" aria-hidden="true">›</span></b><span class="desc">Can I get samples?</span></a>
+          <a href="#step-3" style="--i:2"><b>Brand &amp; label <span class="chev" aria-hidden="true">›</span></b><span class="desc">Decide the brand first.</span></a>
+          <a href="#step-4" style="--i:3"><b>Registration documents <span class="chev" aria-hidden="true">›</span></b><span class="desc">Document package for local registration</span></a>
+          <a href="#step-5" style="--i:4"><b>Production &amp; QC <span class="chev" aria-hidden="true">›</span></b><span class="desc">Vetted partner factories</span></a>
+          <a href="#step-6" style="--i:5"><b>Shipment <span class="chev" aria-hidden="true">›</span></b><span class="desc">How ordering works</span></a>
+        </div></div></div>
+      </div>
+      <div class="nav-item"><a class="nav-link" data-spy="about" href="#about">About</a>
+        <div class="mega"><div class="mega-inner"><div class="mega-head"><span class="mega-label">About us</span><div class="mega-title">A supplier who tells you <span class="dim">exactly how it works.</span></div></div><div class="mega-links one-col">
+          <a href="#about-1" style="--i:0"><b>Vetted partner factories <span class="chev" aria-hidden="true">›</span></b><span class="desc">Production &amp; QC</span></a>
+          <a href="#about-2" style="--i:1"><b>Documents before promises <span class="chev" aria-hidden="true">›</span></b><span class="desc">Registration documents</span></a>
+          <a href="#about-3" style="--i:2"><b>Direct WhatsApp communication <span class="chev" aria-hidden="true">›</span></b><span class="desc">Chat on WhatsApp</span></a>
+        </div></div></div>
+      </div>
+      <div class="nav-item"><a class="nav-link" data-spy="faq" href="#faq">FAQ</a>
+        <div class="mega"><div class="mega-inner"><div class="mega-head"><span class="mega-label">FAQ</span><div class="mega-title">Questions importers ask us.</div></div><div class="mega-links">
+          <a href="#faq-moq" style="--i:0"><b>What is your MOQ? <span class="chev" aria-hidden="true">›</span></b><span class="desc">Low-MOQ trial options</span></a>
+          <a href="#faq-samples" style="--i:1"><b>Can I get samples? <span class="chev" aria-hidden="true">›</span></b><span class="desc">Samples</span></a>
+          <a href="#faq-registration" style="--i:2"><b>Who handles registration in my country? <span class="chev" aria-hidden="true">›</span></b><span class="desc">Registration documents</span></a>
+          <a href="#faq-payment" style="--i:3"><b>What are your payment terms? <span class="chev" aria-hidden="true">›</span></b><span class="desc">Send Inquiry</span></a>
+        </div></div></div>
+      </div>
     </nav>
-    <a class="nav-cta" href="#contact">Send Inquiry</a>
+    <div class="nav-item nav-item-cta"><a class="nav-cta" data-spy="contact" href="#contact">Send Inquiry</a>
+      <div class="mega"><div class="mega-inner"><div class="mega-head"><span class="mega-label">Send an inquiry</span><div class="mega-title">Get FOB prices <span class="dim">for your market.</span></div></div><div class="mega-links one-col">
+        <a href="#contact" style="--i:0"><b>Send Inquiry <span class="chev" aria-hidden="true">›</span></b><span class="desc">B2B only — importers, distributors and wholesalers.</span></a>
+        <a href="https://wa.me/8618089203525?text=Hello%20Shawn%2C%20I%27m%20interested%20in%20wholesale%20goat%20milk%20powder.%20Please%20send%20me%20your%20FOB%20prices%20and%20product%20details." style="--i:1" target="_blank" rel="noopener"><b>WhatsApp <span class="chev" aria-hidden="true">›</span></b><span class="desc">+86 18089203525</span></a>
+        <a href="mailto:shawnliu12339@gmail.com" style="--i:2"><b>Email <span class="chev" aria-hidden="true">›</span></b><span class="desc">shawnliu12339@gmail.com</span></a>
+      </div></div></div>
+    </div>
     <div class="lang-wrap" id="langWrap">
       <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select language"><span id="langCurrent">EN</span><span class="caret" aria-hidden="true">&#9662;</span></button>
       <div class="lang-menu" id="langMenu" role="menu">
@@ -510,13 +693,42 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#products">Products</a>
-    <a href="#oem">OEM Private Label</a>
-    <a href="#markets">Markets</a>
-    <a href="#process">How It Works</a>
-    <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
-    <div class="mobile-lang" role="group" aria-label="Select language">
+    <details class="m-acc m-item" style="--i:0"><summary>Products</summary><div class="m-sub">
+      <a href="#product-whole">Whole Goat Milk Powder</a>
+      <a href="#product-formulated">Formulated Goat Milk Powder</a>
+      <a href="#oem">OEM Private Label</a>
+      <a href="#sourcing">China Sourcing Service</a>
+    </div></details>
+    <details class="m-acc m-item" style="--i:1"><summary>OEM Private Label</summary><div class="m-sub">
+      <a href="#oem-steps">How private label works</a>
+      <a href="#oem-why">Registration documents</a>
+      <a href="#faq-moq">Low-MOQ trial options</a>
+    </div></details>
+    <details class="m-acc m-item" style="--i:2"><summary>Markets</summary><div class="m-sub">
+      <a href="#market-ph">Philippines</a>
+      <a href="#market-ng">Nigeria</a>
+      <a href="#market-vn">Vietnam</a>
+    </div></details>
+    <details class="m-acc m-item" style="--i:3"><summary>How It Works</summary><div class="m-sub">
+      <a href="#step-1">Inquiry &amp; quotation</a>
+      <a href="#step-2">Samples</a>
+      <a href="#step-3">Brand &amp; label</a>
+      <a href="#step-4">Registration documents</a>
+      <a href="#step-5">Production &amp; QC</a>
+      <a href="#step-6">Shipment</a>
+    </div></details>
+    <details class="m-acc m-item" style="--i:4"><summary>About</summary><div class="m-sub">
+      <a href="#about-1">Vetted partner factories</a>
+      <a href="#about-2">Documents before promises</a>
+      <a href="#about-3">Direct WhatsApp communication</a>
+    </div></details>
+    <details class="m-acc m-item" style="--i:5"><summary>FAQ</summary><div class="m-sub">
+      <a href="#faq-moq">What is your MOQ?</a>
+      <a href="#faq-samples">Can I get samples?</a>
+      <a href="#faq-registration">Who handles registration in my country?</a>
+      <a href="#faq-payment">What are your payment terms?</a>
+    </div></details>
+    <div class="m-item" style="--i:6"><div class="mobile-lang" role="group" aria-label="Select language">
       <button type="button" data-set-lang="en" lang="en">English</button>
       <button type="button" data-set-lang="vi" lang="vi">Tiếng Việt</button>
       <button type="button" data-set-lang="fil" lang="fil">Filipino</button>
@@ -530,8 +742,8 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <button type="button" data-set-lang="fr" lang="fr">Français</button>
       <button type="button" data-set-lang="ja" lang="ja">日本語</button>
       <button type="button" data-set-lang="ko" lang="ko">한국어</button>
-    </div>
-    <a class="nav-cta" href="#contact">Send Inquiry</a>
+    </div></div>
+    <a class="nav-cta m-item" style="--i:7" href="#contact">Send Inquiry</a>
   </div>
 </header>
 
@@ -609,17 +821,17 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
 
   <div class="trustbar">
     <div class="wrap-wide">
-      <div class="trust"><b>OEM private label</b><span>Tins &amp; sachet boxes under your brand</span></div>
-      <div class="trust"><b>Low-MOQ trial options</b><span>Start small, scale on repeat orders</span></div>
-      <div class="trust"><b>Registration documents</b><span>Factory document package for your filing</span></div>
-      <div class="trust"><b>B2B only</b><span>Importers, distributors &amp; wholesalers</span></div>
+      <div class="trust reveal"><b>OEM private label</b><span>Tins &amp; sachet boxes under your brand</span></div>
+      <div class="trust reveal"><b>Low-MOQ trial options</b><span>Start small, scale on repeat orders</span></div>
+      <div class="trust reveal"><b>Registration documents</b><span>Factory document package for your filing</span></div>
+      <div class="trust reveal"><b>B2B only</b><span>Importers, distributors &amp; wholesalers</span></div>
     </div>
   </div>
 </div>
 
 <!-- ANSWER SUMMARY -->
 <div class="tldr">
-  <div class="wrap">
+  <div class="wrap reveal">
     <span class="eyebrow">In short</span>
     <p>Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.</p>
   </div>
@@ -634,7 +846,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <p>Two core lines for human consumption, produced by vetted partner dairy factories in China and supplied wholesale. Pricing is confirmed per quantity and destination — ask for the current FOB price list.</p>
     </div>
     <div class="grid3">
-      <article class="card reveal">
+      <article class="card reveal" id="product-whole">
         <span class="tag">Core line</span>
         <h3>Whole Goat Milk Powder</h3>
         <p>Full-fat goat milk powder for retail and repacking channels, in sealed tins or larger bulk packs.</p>
@@ -645,7 +857,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
         </ul>
         <a class="ask" href="#contact" data-product="Whole Goat Milk Powder">Ask for FOB price <span class="chev" aria-hidden="true">›</span></a>
       </article>
-      <article class="card reveal">
+      <article class="card reveal" id="product-formulated">
         <span class="tag">Core line</span>
         <h3>Formulated Goat Milk Powder</h3>
         <p>Formulated goat milk powder in single-serve sachets — a format that suits sari-sari, pharmacy and small-retail distribution.</p>
@@ -656,7 +868,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
         </ul>
         <a class="ask" href="#contact" data-product="Formulated Goat Milk Powder (sachets)">Ask for FOB price <span class="chev" aria-hidden="true">›</span></a>
       </article>
-      <article class="card reveal">
+      <article class="card reveal" id="product-oem">
         <span class="tag">Your brand</span>
         <h3>OEM Private Label</h3>
         <p>Build your own brand instead of reselling someone else's. We coordinate label, packing and documents with the partner factory.</p>
@@ -680,17 +892,17 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
         <p>Plush and children's toys plus everyday home goods — tell us the item, spec and quantity and we will quote sourcing options.</p>
         <a class="ask" href="#contact" data-product="Toys & Home Goods">Send an inquiry <span class="chev" aria-hidden="true">›</span></a>
       </article>
-      <article class="card reveal">
+      <article class="card reveal" id="sourcing">
         <h3>China Sourcing Service</h3>
         <p>Looking for something else from China? Send a photo, link or specification and we will check suppliers, compare quotes and coordinate shipment.</p>
         <a class="ask" href="#contact" data-product="China Sourcing Service">Send an inquiry <span class="chev" aria-hidden="true">›</span></a>
       </article>
     </div>
 
-    <div class="specs reveal">
-      <h3 class="specs-title">Packing specifications</h3>
-      <p class="sub">Final specification, shelf-life details and certificates are confirmed in the quotation and document package for your order.</p>
-      <div class="spec-row">
+    <div class="specs">
+      <h3 class="specs-title reveal">Packing specifications</h3>
+      <p class="sub reveal">Final specification, shelf-life details and certificates are confirmed in the quotation and document package for your order.</p>
+      <div class="spec-row reveal">
         <h4>Whole Goat Milk Powder</h4>
         <ul class="spec-list">
           <li><span>Form</span>Powder, full-fat</li>
@@ -700,7 +912,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
           <li><span>Price</span><span class="price-ask">Ask for FOB price</span></li>
         </ul>
       </div>
-      <div class="spec-row">
+      <div class="spec-row reveal">
         <h4>Whole Goat Milk Powder — Bulk</h4>
         <ul class="spec-list">
           <li><span>Form</span>Powder, full-fat</li>
@@ -710,7 +922,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
           <li><span>Price</span><span class="price-ask">Ask for FOB price</span></li>
         </ul>
       </div>
-      <div class="spec-row">
+      <div class="spec-row reveal">
         <h4>Formulated Goat Milk Powder</h4>
         <ul class="spec-list">
           <li><span>Form</span>Powder, formulated</li>
@@ -720,7 +932,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
           <li><span>Price</span><span class="price-ask">Ask for FOB price</span></li>
         </ul>
       </div>
-      <div class="spec-row">
+      <div class="spec-row reveal">
         <h4>OEM Private Label</h4>
         <ul class="spec-list">
           <li><span>Form</span>Whole or formulated</li>
@@ -743,7 +955,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <p>Registration is held by the local importer in each market. We supply the factory document package to support your filing — and because registration binds brand + label + manufacturer, we help you fix the brand route before you file.</p>
     </div>
     <div class="grid3">
-      <article class="card alt-card reveal">
+      <article class="card alt-card reveal" id="market-ph">
         <div class="flag">PH · Philippines</div>
         <h3>Philippines</h3>
         <p>Sachet boxes fit sari-sari stores, pharmacies and provincial distributors; tins suit supermarkets and online retail.</p>
@@ -753,7 +965,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
           <li>Label prepared to your registered artwork</li>
         </ul>
       </article>
-      <article class="card alt-card reveal">
+      <article class="card alt-card reveal" id="market-ng">
         <div class="flag">NG · Nigeria</div>
         <h3>Nigeria</h3>
         <p>Small sachet boxes and value tins move through open markets, supermarkets and regional distributors across states.</p>
@@ -763,7 +975,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
           <li>Pack sizes matched to your price points</li>
         </ul>
       </article>
-      <article class="card alt-card reveal">
+      <article class="card alt-card reveal" id="market-vn">
         <div class="flag">VN · Vietnam</div>
         <h3>Vietnam</h3>
         <p>Tins for modern retail and e-commerce, sachet boxes for traditional trade and distributor networks.</p>
@@ -787,13 +999,13 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <p>In the Philippines, Nigeria and Vietnam, product registration is tied to a specific brand, label and manufacturer. Changing brand later usually means registering again. That is why we plan the brand route with you before production, not after.</p>
     </div>
     <div class="oem-grid">
-      <div class="oem-panel reveal">
+      <div class="oem-panel reveal" id="oem-why">
         <h3>Why brand-first matters</h3>
         <p><b>Registration binds three things:</b> your brand name, your label artwork and the producing factory. File once with the right combination and repeat orders stay simple.</p>
         <p>Start with a low-MOQ trial under your own label, test your channels, then scale the same registered product — no re-registration, no stranded packaging.</p>
         <p>Certificates and factory documents are available for review as part of the document package before you commit.</p>
       </div>
-      <div class="oem-panel reveal">
+      <div class="oem-panel reveal" id="oem-steps">
         <h3>Private label, step by step</h3>
         <ol>
           <li><b>Brand &amp; pack plan</b> — name, tin or sachet box, sizes</li>
@@ -816,12 +1028,12 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <h2>Inquiry to shipment. <span class="dim">Six steps.</span></h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><span class="num">01</span><h3>Inquiry &amp; quotation</h3><p>Send your country, product, pack size and estimated quantity. We reply with FOB pricing confirmed for your volume.</p></div>
-      <div class="step reveal"><span class="num">02</span><h3>Samples</h3><p>Check the powder and packing quality first. Sample terms are confirmed with your quotation.</p></div>
-      <div class="step reveal"><span class="num">03</span><h3>Brand &amp; label</h3><p>Fix your brand route and label artwork — the combination your registration will be filed under.</p></div>
-      <div class="step reveal"><span class="num">04</span><h3>Registration documents</h3><p>We supply the factory document package; your local importer files FDA LTO/CPR, NAFDAC or local registration.</p></div>
-      <div class="step reveal"><span class="num">05</span><h3>Production &amp; QC</h3><p>Partner factory production under your label, with packing and quantity checked before loading.</p></div>
-      <div class="step reveal"><span class="num">06</span><h3>Shipment</h3><p>Export packing and shipping coordinated to your destination port, documents prepared for clearance.</p></div>
+      <div class="step reveal" id="step-1"><span class="num">01</span><h3>Inquiry &amp; quotation</h3><p>Send your country, product, pack size and estimated quantity. We reply with FOB pricing confirmed for your volume.</p></div>
+      <div class="step reveal" id="step-2"><span class="num">02</span><h3>Samples</h3><p>Check the powder and packing quality first. Sample terms are confirmed with your quotation.</p></div>
+      <div class="step reveal" id="step-3"><span class="num">03</span><h3>Brand &amp; label</h3><p>Fix your brand route and label artwork — the combination your registration will be filed under.</p></div>
+      <div class="step reveal" id="step-4"><span class="num">04</span><h3>Registration documents</h3><p>We supply the factory document package; your local importer files FDA LTO/CPR, NAFDAC or local registration.</p></div>
+      <div class="step reveal" id="step-5"><span class="num">05</span><h3>Production &amp; QC</h3><p>Partner factory production under your label, with packing and quantity checked before loading.</p></div>
+      <div class="step reveal" id="step-6"><span class="num">06</span><h3>Shipment</h3><p>Export packing and shipping coordinated to your destination port, documents prepared for clearance.</p></div>
     </div>
   </div>
 </section>
@@ -835,15 +1047,15 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <p>Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.), based in Xi'an, China, is a B2B supplier and wholesaler. We do not own a factory — production is by vetted partner dairy factories, and we coordinate sourcing, private label, documents and shipment for importers and distributors.</p>
     </div>
     <div class="why-grid">
-      <div class="why-item reveal">
+      <div class="why-item reveal" id="about-1">
         <h3>Vetted partner factories</h3>
         <p>We work with partner dairy factories matched to your product and pack format, and we stay your single point of contact from quotation to loading.</p>
       </div>
-      <div class="why-item reveal">
+      <div class="why-item reveal" id="about-2">
         <h3>Documents before promises</h3>
         <p>Certificates and factory files are available for review in the document package, so your importer can check registrability before you pay for production.</p>
       </div>
-      <div class="why-item reveal">
+      <div class="why-item reveal" id="about-3">
         <h3>Direct WhatsApp communication</h3>
         <p>You talk directly with Shawn — no call centre, no relayed messages. Send your inquiry and get a straight answer on price, packs and documents.</p>
       </div>
@@ -859,12 +1071,12 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
       <h2>Questions importers ask us.</h2>
     </div>
     <div class="faq-list reveal">
-      <details class="faq-item"><summary>What is your MOQ?</summary><div class="a">MOQ depends on the product, pack format and whether it is private label. Low-MOQ trial options are available so you can test your market first — send your target quantity and we will confirm what is workable and at what FOB price.</div></details>
-      <details class="faq-item"><summary>Can I get samples?</summary><div class="a">Yes. Samples let you check taste, solubility and packing before a bulk order. Sample cost and courier terms are confirmed together with your quotation.</div></details>
-      <details class="faq-item"><summary>Who handles registration in my country?</summary><div class="a">Your local importer or distributor holds the registration — for example FDA LTO/CPR in the Philippines or NAFDAC registration in Nigeria. We support the filing with the factory document package, and we plan brand + label + manufacturer with you first, because changing any of them later usually means registering again.</div></details>
-      <details class="faq-item"><summary>What are your payment terms?</summary><div class="a">Payment terms are confirmed per order in the proforma invoice, based on product, quantity and whether it is a trial or repeat order. Nothing is produced until terms are agreed in writing.</div></details>
-      <details class="faq-item"><summary>What is the lead time?</summary><div class="a">Lead time is confirmed per order — it depends on pack format, private-label printing and factory schedule. We confirm the production and shipment window before you commit, not after.</div></details>
-      <details class="faq-item"><summary>Are you the manufacturer?</summary><div class="a">No — and we say so plainly. We are a supplier and wholesaler based in Xi'an, China. Production is by vetted partner dairy factories; we coordinate sourcing, private label, registration documents, QC checks and shipment for you.</div></details>
+      <details class="faq-item" id="faq-moq"><summary>What is your MOQ?</summary><div class="a">MOQ depends on the product, pack format and whether it is private label. Low-MOQ trial options are available so you can test your market first — send your target quantity and we will confirm what is workable and at what FOB price.</div></details>
+      <details class="faq-item" id="faq-samples"><summary>Can I get samples?</summary><div class="a">Yes. Samples let you check taste, solubility and packing before a bulk order. Sample cost and courier terms are confirmed together with your quotation.</div></details>
+      <details class="faq-item" id="faq-registration"><summary>Who handles registration in my country?</summary><div class="a">Your local importer or distributor holds the registration — for example FDA LTO/CPR in the Philippines or NAFDAC registration in Nigeria. We support the filing with the factory document package, and we plan brand + label + manufacturer with you first, because changing any of them later usually means registering again.</div></details>
+      <details class="faq-item" id="faq-payment"><summary>What are your payment terms?</summary><div class="a">Payment terms are confirmed per order in the proforma invoice, based on product, quantity and whether it is a trial or repeat order. Nothing is produced until terms are agreed in writing.</div></details>
+      <details class="faq-item" id="faq-lead"><summary>What is the lead time?</summary><div class="a">Lead time is confirmed per order — it depends on pack format, private-label printing and factory schedule. We confirm the production and shipment window before you commit, not after.</div></details>
+      <details class="faq-item" id="faq-manufacturer"><summary>Are you the manufacturer?</summary><div class="a">No — and we say so plainly. We are a supplier and wholesaler based in Xi'an, China. Production is by vetted partner dairy factories; we coordinate sourcing, private label, registration documents, QC checks and shipment for you.</div></details>
     </div>
   </div>
 </section>
@@ -976,6 +1188,8 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
   </div>
 </footer>
 
+<button id="backTop" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
 <a class="wa-float" href="https://wa.me/8618089203525?text=Hello%20Shawn%2C%20I%27m%20interested%20in%20wholesale%20goat%20milk%20powder.%20Please%20send%20me%20your%20FOB%20prices%20and%20product%20details." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
 </a>
@@ -998,15 +1212,26 @@ document.querySelectorAll('#mobileMenu a').forEach(function (a) {
 // Gentle scroll reveal
 (function () {
   var els = document.querySelectorAll('.reveal');
+  // Stagger siblings that share a parent (cards, steps, spec rows…)
+  var groups = {};
+  els.forEach(function (el) {
+    var key = el.parentElement;
+    groups[key] = groups[key] || [];
+    el.style.setProperty('--d', Math.min(groups[key].length * 80, 400) + 'ms');
+    groups[key].push(el);
+  });
   if (!('IntersectionObserver' in window)) {
     els.forEach(function (el) { el.classList.add('in'); });
     return;
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.add('in'); io.unobserve(e.target);
+        setTimeout(function () { e.target.style.setProperty('--d', '0ms'); }, 1400);
+      }
     });
-  }, { threshold: 0, rootMargin: '0px 0px 200% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   els.forEach(function (el) { io.observe(el); });
 })();
 
@@ -1061,6 +1286,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
 (function () {
   var T = {
   vi: {
+    "Back to top": "Lên đầu trang",
     "In short": "Tóm tắt",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) là nhà cung cấp B2B tại Tây An, Trung Quốc — không phải nhà máy; sản xuất do các nhà máy sữa đối tác đã được thẩm định thực hiện. Chúng tôi cung cấp sữa dê bột nguyên kem (lon 400 g, 800 g và 1 kg, cùng bao bì số lượng lớn) và sữa dê bột công thức (gói nhỏ 20 g và 25 g trong hộp 200 g, 280 g và 400 g), kèm dịch vụ OEM nhãn riêng mang thương hiệu của bạn. Chúng tôi phục vụ nhà nhập khẩu và nhà phân phối tại Philippines, Nigeria và Việt Nam, cung cấp bộ hồ sơ nhà máy để đăng ký tại địa phương (FDA LTO/CPR hoặc NAFDAC, do nhà nhập khẩu địa phương của bạn đứng tên). Hãy gửi quốc gia, quy cách đóng gói và số lượng dự kiến qua WhatsApp hoặc email để nhận giá FOB.",
     "Main": "Chính",
@@ -1265,6 +1491,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "Nhà cung cấp & bán sỉ — sản xuất bởi nhà máy đối tác · Chỉ bán B2B"
   },
   fil: {
+    "Back to top": "Bumalik sa itaas",
     "In short": "Sa madaling salita",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Ang Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) ay isang B2B supplier sa Xi'an, China — hindi pabrika; ang produksyon ay ginagawa ng mga sinuring partner dairy factory. Nagsusuplay kami ng whole goat milk powder (lata na 400 g, 800 g at 1 kg, pati bulk packs) at formulated goat milk powder (20 g at 25 g sachet sa kahong 200 g, 280 g at 400 g), na may OEM private label sa ilalim ng inyong brand. Nagsisilbi kami sa mga importer at distributor sa Pilipinas, Nigeria at Vietnam, at nagbibigay ng factory document package para sa lokal na rehistrasyon (FDA LTO/CPR o NAFDAC, na hawak ng inyong lokal na importer). Ipadala ang inyong bansa, laki ng pack at tinatayang dami sa WhatsApp o email para sa presyong FOB.",
     "Main": "Pangunahin",
@@ -1469,6 +1696,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "Supplier at wholesaler — production ng mga partner factory · B2B lang"
   },
   zh: {
+    "Back to top": "回到顶部",
     "In short": "简而言之",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing（Xi'an Qilanor Technology Co., Ltd.）是位于中国西安的 B2B 供应商——不是工厂，生产由经过审核的合作乳品工厂完成。我们供应全脂羊奶粉（400 g、800 g 和 1 kg 罐装，以及大包装）和调制羊奶粉（20 g 和 25 g 条包，盒装 200 g、280 g 和 400 g），并提供以您的品牌贴牌的 OEM 私人贴牌服务。我们服务菲律宾、尼日利亚和越南的进口商与经销商，提供用于当地注册的工厂文件包（FDA LTO/CPR 或 NAFDAC，由您的当地进口商持有）。请通过 WhatsApp 或邮箱发送您的国家、包装规格和预计数量，获取 FOB 报价。",
     "Main": "主导航",
@@ -1673,6 +1901,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "供应商与批发商——由合作工厂生产 · 仅限 B2B"
   },
   id: {
+    "Back to top": "Kembali ke atas",
     "In short": "Singkatnya",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) adalah pemasok B2B di Xi'an, Tiongkok — bukan pabrik; produksi dilakukan oleh pabrik susu mitra yang telah diverifikasi. Kami memasok susu kambing bubuk utuh (kaleng 400 g, 800 g dan 1 kg, serta kemasan curah) dan susu kambing bubuk formulasi (sachet 20 g dan 25 g dalam kotak 200 g, 280 g dan 400 g), dengan OEM label pribadi di bawah merek Anda. Kami melayani importir dan distributor di Filipina, Nigeria dan Vietnam, menyediakan paket dokumen pabrik untuk registrasi lokal (FDA LTO/CPR atau NAFDAC, dipegang oleh importir lokal Anda). Kirim negara, ukuran kemasan dan perkiraan jumlah Anda melalui WhatsApp atau email untuk harga FOB.",
     "20 g / 25 g sachets":"Sachet 20 g / 25 g",
@@ -1872,6 +2101,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"FAQ"
   },
   th: {
+    "Back to top": "กลับไปด้านบน",
     "In short": "สรุปสั้น ๆ",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) เป็นผู้จำหน่าย B2B ในเมืองซีอาน ประเทศจีน — ไม่ใช่โรงงาน การผลิตดำเนินการโดยโรงงานนมพันธมิตรที่ผ่านการตรวจสอบ เราจำหน่ายนมแพะผงเต็มมันเนย (กระป๋อง 400 g, 800 g และ 1 kg รวมถึงบรรจุภัณฑ์ขนาดใหญ่) และนมแพะผงสูตรปรุงแต่ง (ซอง 20 g และ 25 g ในกล่อง 200 g, 280 g และ 400 g) พร้อมบริการ OEM ติดฉลากแบรนด์ของคุณ เราให้บริการผู้นำเข้าและผู้จัดจำหน่ายในฟิลิปปินส์ ไนจีเรีย และเวียดนาม โดยจัดเตรียมชุดเอกสารโรงงานสำหรับการขึ้นทะเบียนในท้องถิ่น (FDA LTO/CPR หรือ NAFDAC ซึ่งถือครองโดยผู้นำเข้าในท้องถิ่นของคุณ) ส่งประเทศ ขนาดบรรจุภัณฑ์ และปริมาณที่คาดการณ์ของคุณผ่าน WhatsApp หรืออีเมลเพื่อรับราคา FOB",
     "20 g / 25 g sachets":"ซอง 20 g / 25 g",
@@ -2071,6 +2301,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"คำถามที่พบบ่อย"
   },
   ar: {
+    "Back to top": "العودة إلى الأعلى",
     "In short": "باختصار",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) هي مورّد B2B في شيان، الصين — وليست مصنعًا؛ إذ يتم الإنتاج لدى مصانع ألبان شريكة تم التحقق منها. نورّد حليب الماعز المجفف كامل الدسم (علب 400 g و800 g و1 kg، إضافة إلى عبوات كبيرة) وحليب الماعز المجفف المركّب (أكياس صغيرة 20 g و25 g في علب 200 g و280 g و400 g)، مع خدمة OEM للعلامة الخاصة تحت علامتك التجارية. نخدم المستوردين والموزعين في الفلبين ونيجيريا وفيتنام، ونقدّم حزمة مستندات المصنع للتسجيل المحلي (FDA LTO/CPR أو NAFDAC، التي يحملها المستورد المحلي لديك). أرسل بلدك وحجم العبوة والكمية التقديرية عبر WhatsApp أو البريد الإلكتروني للحصول على أسعار FOB.",
     "20 g / 25 g sachets":"أكياس 20 غ / 25 غ",
@@ -2270,6 +2501,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"الأسئلة الشائعة"
   },
   bn: {
+    "Back to top": "উপরে ফিরে যান",
     "In short": "সংক্ষেপে",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) চীনের শি'আনে অবস্থিত একটি B2B সরবরাহকারী — কারখানা নয়; উৎপাদন করে যাচাইকৃত অংশীদার দুগ্ধ কারখানা। আমরা সরবরাহ করি হোল ছাগলের দুধের গুঁড়া (400 g, 800 g ও 1 kg টিন, পাশাপাশি বাল্ক প্যাক) এবং ফর্মুলেটেড ছাগলের দুধের গুঁড়া (200 g, 280 g ও 400 g বাক্সে 20 g ও 25 g স্যাশে), আপনার ব্র্যান্ডে OEM প্রাইভেট লেবেলসহ। আমরা ফিলিপাইন, নাইজেরিয়া ও ভিয়েতনামের আমদানিকারক ও পরিবেশকদের সেবা দিই এবং স্থানীয় নিবন্ধনের জন্য কারখানার নথির প্যাকেজ সরবরাহ করি (FDA LTO/CPR বা NAFDAC, যা আপনার স্থানীয় আমদানিকারকের নামে থাকে)। FOB মূল্যের জন্য WhatsApp বা ইমেইলে আপনার দেশ, প্যাকের আকার ও আনুমানিক পরিমাণ পাঠান।",
     "20 g / 25 g sachets":"20 g / 25 g স্যাশে",
@@ -2469,6 +2701,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"সাধারণ প্রশ্ন"
   },
   es: {
+    "Back to top": "Volver arriba",
     "In short": "En resumen",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) es un proveedor B2B en Xi'an, China — no es una fábrica; la producción la realizan fábricas lácteas asociadas verificadas. Suministramos leche de cabra entera en polvo (latas de 400 g, 800 g y 1 kg, además de envases a granel) y leche de cabra formulada en polvo (sobres de 20 g y 25 g en cajas de 200 g, 280 g y 400 g), con marca privada OEM bajo su marca. Atendemos a importadores y distribuidores en Filipinas, Nigeria y Vietnam, proporcionando el paquete de documentos de fábrica para el registro local (FDA LTO/CPR o NAFDAC, a nombre de su importador local). Envíe su país, tamaño de envase y cantidad estimada por WhatsApp o correo electrónico para precios FOB.",
     "20 g / 25 g sachets":"Sobres de 20 g / 25 g",
@@ -2668,6 +2901,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"Preguntas frecuentes"
   },
   pt: {
+    "Back to top": "Voltar ao topo",
     "In short": "Em resumo",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "A Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) é um fornecedor B2B em Xi'an, China — não é uma fábrica; a produção é feita por fábricas de laticínios parceiras verificadas. Fornecemos leite de cabra integral em pó (latas de 400 g, 800 g e 1 kg, além de embalagens a granel) e leite de cabra formulado em pó (sachês de 20 g e 25 g em caixas de 200 g, 280 g e 400 g), com marca própria OEM sob a sua marca. Atendemos importadores e distribuidores nas Filipinas, Nigéria e Vietnã, fornecendo o pacote de documentos da fábrica para o registro local (FDA LTO/CPR ou NAFDAC, em nome do seu importador local). Envie seu país, tamanho de embalagem e quantidade estimada pelo WhatsApp ou e-mail para preços FOB.",
     "20 g / 25 g sachets":"Sachês de 20 g / 25 g",
@@ -2867,6 +3101,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"Perguntas frequentes"
   },
   fr: {
+    "Back to top": "Retour en haut",
     "In short": "En résumé",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) est un fournisseur B2B basé à Xi'an, en Chine — pas une usine ; la production est assurée par des laiteries partenaires vérifiées. Nous fournissons du lait de chèvre entier en poudre (boîtes de 400 g, 800 g et 1 kg, ainsi que des conditionnements en vrac) et du lait de chèvre formulé en poudre (sachets de 20 g et 25 g en boîtes de 200 g, 280 g et 400 g), avec marque de distributeur OEM sous votre marque. Nous servons les importateurs et distributeurs aux Philippines, au Nigeria et au Vietnam, en fournissant le dossier documentaire de l'usine pour l'enregistrement local (FDA LTO/CPR ou NAFDAC, détenu par votre importateur local). Envoyez votre pays, le format d'emballage et la quantité estimée par WhatsApp ou e-mail pour les prix FOB.",
     "20 g / 25 g sachets":"Sachets de 20 g / 25 g",
@@ -3066,6 +3301,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"FAQ"
   },
   ja: {
+    "Back to top": "トップへ戻る",
     "In short": "要約",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing（Xi'an Qilanor Technology Co., Ltd.）は中国・西安を拠点とするB2Bサプライヤーです。工場ではなく、生産は審査済みの提携乳業工場が行います。全脂ヤギミルクパウダー（400 g、800 g、1 kg缶およびバルク包装）と調製ヤギミルクパウダー（200 g、280 g、400 g箱入りの20 g・25 gスティック）を、あなたのブランドでのOEMプライベートブランド付きで供給します。フィリピン、ナイジェリア、ベトナムの輸入業者・販売代理店を対象に、現地登録（FDA LTO/CPRまたはNAFDAC、現地輸入業者が保有）用の工場書類一式を提供します。FOB価格については、国、包装サイズ、予定数量をWhatsAppまたはメールでお送りください。",
     "20 g / 25 g sachets":"20 g / 25 g スティック",
@@ -3265,6 +3501,7 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"よくある質問"
   },
   ko: {
+    "Back to top": "맨 위로",
     "In short": "요약",
     "Shawn Sourcing (Xi'an Qilanor Technology Co., Ltd.) is a B2B supplier in Xi'an, China — not a factory; partner dairy factories produce for us. We supply whole goat milk powder (400 g/800 g/1 kg tins and bulk packs) and formulated goat milk powder (20 g/25 g sachets; 200 g/280 g/400 g boxes) with OEM private label to importers and distributors in the Philippines, Nigeria and Vietnam, plus the factory document package for local registration (FDA LTO/CPR or NAFDAC, held by your local importer). Send country, pack size and estimated quantity via WhatsApp or email for FOB pricing.": "Shawn Sourcing(Xi'an Qilanor Technology Co., Ltd.)은 중국 시안에 기반한 B2B 공급업체로, 공장이 아니며 생산은 검증된 협력 유제품 공장이 담당합니다. 전지 산양분유(400 g, 800 g, 1 kg 캔 및 벌크 포장)와 조제 산양분유(200 g, 280 g, 400 g 박스에 담은 20 g, 25 g 스틱)를 귀사 브랜드의 OEM 자체 브랜드로 공급합니다. 필리핀, 나이지리아, 베트남의 수입업체와 유통업체를 대상으로 현지 등록(FDA LTO/CPR 또는 NAFDAC, 현지 수입업체가 보유)을 위한 공장 서류 패키지를 제공합니다. FOB 가격은 국가, 포장 규격, 예상 수량을 WhatsApp이나 이메일로 보내 주세요.",
     "20 g / 25 g sachets":"20 g / 25 g 스틱",
@@ -3585,6 +3822,135 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     initial = MAP[nav.split("-")[0]] || "en";
   }
   applyLang(initial, false);
+})();
+</script>
+
+<script>
+// ---------- Apple-style interactions: mega menu, scrollspy, parallax, FAQ ----------
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.querySelector('header');
+  var progress = document.getElementById('progressBar');
+  var backTop = document.getElementById('backTop');
+  var packs = document.querySelector('.packs');
+  var hero = document.querySelector('.hero');
+  var tiltX = 0, tiltY = 0, curX = 0, curY = 0, ticking = false;
+
+  function render() {
+    ticking = false;
+    var y = window.scrollY || 0;
+    header.classList.toggle('scrolled', y > 8);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    backTop.classList.toggle('show', y > 700);
+    if (packs && !reduced) {
+      curX += (tiltX - curX) * 0.08;
+      curY += (tiltY - curY) * 0.08;
+      var p = Math.min(y / 700, 1);
+      packs.style.transform = 'perspective(1100px) translateY(' + (y * 0.10) + 'px) scale(' + (1 - p * 0.045) + ') rotateX(' + curY + 'deg) rotateY(' + curX + 'deg)';
+      if (Math.abs(tiltX - curX) > 0.01 || Math.abs(tiltY - curY) > 0.01) requestRender();
+    }
+  }
+  function requestRender() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+  window.addEventListener('scroll', requestRender, { passive: true });
+  window.addEventListener('resize', requestRender);
+  render();
+
+  backTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  // Hero pack tilt follows the mouse (desktop, subtle)
+  if (hero && packs && !reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tiltX = ((e.clientX - r.left) / r.width - 0.5) * 5;
+      tiltY = -((e.clientY - r.top) / r.height - 0.5) * 4;
+      requestRender();
+    });
+    hero.addEventListener('mouseleave', function () { tiltX = 0; tiltY = 0; requestRender(); });
+  }
+
+  // Mega menu: Esc closes; touch laptops get first-tap-open
+  var items = document.querySelectorAll('.nav-item');
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      items.forEach(function (it) { it.classList.remove('open'); });
+      if (document.activeElement && header.contains(document.activeElement)) document.activeElement.blur();
+    }
+  });
+  items.forEach(function (it) {
+    var link = it.querySelector(':scope > a');
+    it.addEventListener('mouseleave', function () { it.classList.remove('open'); });
+    if (link) link.addEventListener('click', function (e) {
+      if (window.matchMedia('(hover:none)').matches && !it.classList.contains('open')) {
+        e.preventDefault();
+        items.forEach(function (o) { o.classList.remove('open'); });
+        it.classList.add('open');
+      }
+    });
+    it.querySelectorAll('.mega a').forEach(function (a) {
+      a.addEventListener('click', function () { it.classList.remove('open'); a.blur(); });
+    });
+  });
+
+  // Scrollspy: highlight the nav item for the section in view
+  var spyLinks = {};
+  document.querySelectorAll('[data-spy]').forEach(function (a) { spyLinks[a.getAttribute('data-spy')] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          Object.keys(spyLinks).forEach(function (k) { spyLinks[k].classList.toggle('active', k === e.target.id); });
+        }
+      });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    ['products','oem','markets','process','about','faq','contact'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  // Mobile accordions: one open at a time
+  var accs = document.querySelectorAll('.m-acc');
+  accs.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) accs.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
+  // FAQ: smooth height animation; deep links open the item
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var summary = item.querySelector('summary');
+    var body = item.querySelector('.a');
+    summary.addEventListener('click', function (e) {
+      if (reduced) return;
+      e.preventDefault();
+      if (item.open) {
+        body.style.height = body.scrollHeight + 'px';
+        requestAnimationFrame(function () {
+          body.style.transition = 'height .38s cubic-bezier(.28,.11,.32,1)';
+          body.style.height = '0px';
+        });
+        setTimeout(function () { item.open = false; body.style.height = ''; body.style.transition = ''; }, 400);
+      } else {
+        item.open = true;
+        var h = body.scrollHeight;
+        body.style.height = '0px';
+        requestAnimationFrame(function () {
+          body.style.transition = 'height .38s cubic-bezier(.28,.11,.32,1)';
+          body.style.height = h + 'px';
+        });
+        setTimeout(function () { body.style.height = ''; body.style.transition = ''; }, 420);
+      }
+    });
+  });
+  document.querySelectorAll('a[href^="#faq-"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    });
+  });
 })();
 </script>
 </body>
