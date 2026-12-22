@@ -312,6 +312,22 @@ body.menu-open .mobile-menu{display:block}
 .tldr .eyebrow{margin-bottom:14px}
 .tldr p{max-width:840px;margin:0 auto;font-size:clamp(17px,2.2vw,20px);line-height:1.55;color:var(--gray);letter-spacing:-.01em}
 
+/* ---------- Big-number stats strip (Apple style) ---------- */
+.stats{margin-top:64px;background:#fff;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{position:relative;text-align:center;padding:54px 18px 50px}
+.stat + .stat::before{content:"";position:absolute;inset-inline-start:0;top:24%;bottom:24%;width:1px;background:var(--line)}
+.stat-num{display:block;font-size:clamp(52px,6vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.stat-label{display:block;margin-top:12px;font-size:15px;font-weight:500;color:var(--gray);letter-spacing:-.01em;line-height:1.4}
+@media(max-width:640px){
+  .stats{margin-top:48px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:36px 14px 32px}
+  .stat-num{font-size:48px}
+  .stat:nth-child(3)::before{display:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+}
+
 /* ---------- Cards ---------- */
 .alt{background:var(--bg-alt)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -899,6 +915,16 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
   </div>
 </div>
 
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat reveal" style="--d:0ms"><span class="stat-num" data-count="6">6</span><span class="stat-label">Markets served</span></div>
+    <div class="stat reveal" style="--d:90ms"><span class="stat-num" data-count="13">13</span><span class="stat-label">Languages</span></div>
+    <div class="stat reveal" style="--d:180ms"><span class="stat-num" data-count="2">2</span><span class="stat-label">Goat milk powder types</span></div>
+    <div class="stat reveal" style="--d:270ms"><span class="stat-num" data-count="3">3</span><span class="stat-label">Packaging formats</span></div>
+  </div>
+</div>
+
 <!-- PRODUCTS -->
 <section class="alt" id="products">
   <div class="wrap-wide">
@@ -1381,6 +1407,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
 (function () {
   var T = {
   vi: {
+    "Markets served": "Thị trường phục vụ",
+    "Languages": "Ngôn ngữ",
+    "Goat milk powder types": "Loại sữa bột dê",
+    "Packaging formats": "Định dạng đóng gói",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malaysia",
     "AE · UAE": "AE · UAE",
@@ -1600,6 +1630,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "Nhà cung cấp & bán sỉ — sản xuất bởi nhà máy đối tác · Chỉ bán B2B"
   },
   fil: {
+    "Markets served": "Mga merkadong pinaglilingkuran",
+    "Languages": "Mga wika",
+    "Goat milk powder types": "Uri ng goat milk powder",
+    "Packaging formats": "Format ng packaging",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malaysia",
     "AE · UAE": "AE · UAE",
@@ -1819,6 +1853,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "Supplier at wholesaler — production ng mga partner factory · B2B lang"
   },
   zh: {
+    "Markets served": "覆盖市场",
+    "Languages": "本站语言",
+    "Goat milk powder types": "羊奶粉品类",
+    "Packaging formats": "包装形式",
     "ID · Indonesia": "ID · 印度尼西亚",
     "MY · Malaysia": "MY · 马来西亚",
     "AE · UAE": "AE · 阿联酋",
@@ -2038,6 +2076,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "供应商与批发商——由合作工厂生产 · 仅限 B2B"
   },
   id: {
+    "Markets served": "Pasar yang dilayani",
+    "Languages": "Bahasa",
+    "Goat milk powder types": "Jenis susu bubuk kambing",
+    "Packaging formats": "Format kemasan",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malaysia",
     "AE · UAE": "AE · UEA",
@@ -2253,6 +2295,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"FAQ"
   },
   th: {
+    "Markets served": "ตลาดที่ให้บริการ",
+    "Languages": "ภาษา",
+    "Goat milk powder types": "ประเภทนมแพะผง",
+    "Packaging formats": "รูปแบบบรรจุภัณฑ์",
     "ID · Indonesia": "ID · อินโดนีเซีย",
     "MY · Malaysia": "MY · มาเลเซีย",
     "AE · UAE": "AE · สหรัฐอาหรับเอมิเรตส์",
@@ -2468,6 +2514,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"คำถามที่พบบ่อย"
   },
   ar: {
+    "Markets served": "الأسواق التي نخدمها",
+    "Languages": "اللغات",
+    "Goat milk powder types": "أنواع حليب الماعز البودرة",
+    "Packaging formats": "أشكال التعبئة",
     "ID · Indonesia": "ID · إندونيسيا",
     "MY · Malaysia": "MY · ماليزيا",
     "AE · UAE": "AE · الإمارات",
@@ -2683,6 +2733,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"الأسئلة الشائعة"
   },
   bn: {
+    "Markets served": "সেবা দেওয়া বাজার",
+    "Languages": "ভাষা",
+    "Goat milk powder types": "ছাগলের দুধের গুঁড়োর ধরন",
+    "Packaging formats": "প্যাকেজিং ফরম্যাট",
     "ID · Indonesia": "ID · ইন্দোনেশিয়া",
     "MY · Malaysia": "MY · মালয়েশিয়া",
     "AE · UAE": "AE · সংযুক্ত আরব আমিরাত",
@@ -2898,6 +2952,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"সাধারণ প্রশ্ন"
   },
   es: {
+    "Markets served": "Mercados atendidos",
+    "Languages": "Idiomas",
+    "Goat milk powder types": "Tipos de leche de cabra en polvo",
+    "Packaging formats": "Formatos de envase",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malasia",
     "AE · UAE": "AE · EAU",
@@ -3113,6 +3171,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"Preguntas frecuentes"
   },
   pt: {
+    "Markets served": "Mercados atendidos",
+    "Languages": "Idiomas",
+    "Goat milk powder types": "Tipos de leite de cabra em pó",
+    "Packaging formats": "Formatos de embalagem",
     "ID · Indonesia": "ID · Indonésia",
     "MY · Malaysia": "MY · Malásia",
     "AE · UAE": "AE · EAU",
@@ -3328,6 +3390,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"Perguntas frequentes"
   },
   fr: {
+    "Markets served": "Marchés desservis",
+    "Languages": "Langues",
+    "Goat milk powder types": "Types de lait de chèvre en poudre",
+    "Packaging formats": "Formats d'emballage",
     "ID · Indonesia": "ID · Indonésie",
     "MY · Malaysia": "MY · Malaisie",
     "AE · UAE": "AE · EAU",
@@ -3543,6 +3609,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"FAQ"
   },
   ja: {
+    "Markets served": "対応市場",
+    "Languages": "言語",
+    "Goat milk powder types": "ヤギミルクパウダーの種類",
+    "Packaging formats": "包装形態",
     "ID · Indonesia": "ID · インドネシア",
     "MY · Malaysia": "MY · マレーシア",
     "AE · UAE": "AE · UAE",
@@ -3758,6 +3828,10 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"よくある質問"
   },
   ko: {
+    "Markets served": "서비스 시장",
+    "Languages": "언어",
+    "Goat milk powder types": "산양유 분말 종류",
+    "Packaging formats": "포장 형태",
     "ID · Indonesia": "ID · 인도네시아",
     "MY · Malaysia": "MY · 말레이시아",
     "AE · UAE": "AE · UAE",
@@ -4223,6 +4297,31 @@ document.getElementById('sendEmail').addEventListener('click', function () {
       if (target && target.tagName === 'DETAILS') target.open = true;
     });
   });
+
+  // Big-number stats: count up once when scrolled into view
+  var statNums = document.querySelectorAll('.stat-num[data-count]');
+  if (statNums.length && !reduced && 'IntersectionObserver' in window) {
+    var counted = false;
+    var statIO = new IntersectionObserver(function (entries) {
+      if (counted || !entries.some(function (e) { return e.isIntersecting; })) return;
+      counted = true;
+      statIO.disconnect();
+      statNums.forEach(function (el, i) {
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var delay = i * 90, dur = 1200, start = null;
+        el.textContent = '0';
+        function tick(now) {
+          if (start === null) start = now;
+          var t = Math.min(Math.max((now - start - delay) / dur, 0), 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.35 });
+    statIO.observe(document.querySelector('.stats'));
+  }
 })();
 </script>
 </body>
