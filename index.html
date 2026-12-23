@@ -337,8 +337,13 @@ body.menu-open .mobile-menu{display:block}
 .step p{color:var(--gray);font-size:15.5px}
 
 /* ---------- About ---------- */
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px}
-.why-item h3{font-size:23px;font-weight:700;letter-spacing:-.018em;margin-bottom:10px}
+/* Plain-text row ends higher than card sections, so the About→FAQ
+   junction is tightened (80+80 instead of 120+120) to avoid a blank band. */
+#about{padding-bottom:80px}
+#faq{padding-top:80px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;align-items:start}
+.why-item{border-top:1px solid var(--line);padding-top:22px}
+.why-item h3{font-size:21px;font-weight:700;letter-spacing:-.018em;margin-bottom:10px}
 .why-item p{color:var(--gray);font-size:16px}
 
 /* ---------- FAQ ---------- */
@@ -474,6 +479,9 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
   .lang-wrap{margin-inline-start:auto}
   .burger{display:flex;margin-inline-start:6px}
   .steps,.why-grid{grid-template-columns:1fr 1fr}
+  /* Third About item spans the row instead of leaving an empty cell beside it */
+  #about-3{grid-column:1/-1}
+  #about-3 p{max-width:640px}
   .grid3{gap:14px}
   .grid3 .card{padding:30px 22px}
   .grid3 .card h3{font-size:22px}
@@ -488,8 +496,11 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
 }
 @media(max-width:640px){
   section{padding:76px 0}
+  #about{padding-bottom:52px}
+  #faq{padding-top:52px}
   .sec-head{margin-bottom:44px}
   .grid3,.steps,.why-grid,.frow{grid-template-columns:1fr}
+  .why-grid{gap:30px}
   .hero{padding-top:60px}
   .hero-ctas{gap:12px}
   .pack-stage{margin-top:44px}
