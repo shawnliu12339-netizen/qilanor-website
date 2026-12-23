@@ -252,7 +252,7 @@ body.menu-open .mobile-menu{display:block}
 .hero h1{font-size:clamp(44px,7.4vw,84px);max-width:960px;margin:0 auto}
 .hero h1 .dim{display:block;color:var(--gray-2)}
 .hero p.lead{max-width:760px;margin:26px auto 0;font-size:clamp(18px,2.6vw,24px);line-height:1.42;color:var(--gray);letter-spacing:-.012em}
-.hero-ctas{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .hero-note{margin-top:8px;font-size:14px;color:var(--gray-2)}
 .pack-stage{margin-top:64px;padding:0 22px}
 .packs{display:flex;align-items:flex-end;justify-content:center}
@@ -386,6 +386,57 @@ footer li a:hover{color:var(--ink)}
 .foot-bottom{padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--gray-2)}
 
 
+
+/* ---------- Batch 1: hero buttons, sticky mobile CTA, documents, social ---------- */
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#333336}
+.hero-btn{min-height:54px;padding:14px 32px;font-weight:600}
+.hero-btn .chev{display:inline-block;transition:transform .25s cubic-bezier(.28,.11,.32,1)}
+.hero-btn:hover .chev{transform:translateX(4px)}
+[dir="rtl"] .hero-btn:hover .chev{transform:scaleX(-1) translateX(4px)}
+.sticky-cta{display:none}
+.doc-package{margin-top:20px;background:var(--panel-dark);border-radius:var(--radius);padding:44px 40px}
+.doc-package .eyebrow{color:var(--green-bright)}
+.doc-package h3{font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.022em;line-height:1.15;color:#f5f5f7;max-width:640px}
+.doc-package .doc-intro{color:#a1a1a6;font-size:16.5px;margin:14px 0 8px;max-width:760px}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:18px}
+.doc-item{display:flex;gap:14px;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.doc-check{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:rgba(48,209,88,.16);color:var(--green-bright);display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+.doc-item b{display:block;color:#f5f5f7;font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.doc-item span{color:#a1a1a6;font-size:15px;line-height:1.45;display:block}
+.doc-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+.doc-foot p{color:#a1a1a6;font-size:15.5px;max-width:620px}
+.doc-foot .wa-ask{color:var(--green-bright)}
+.doc-foot .wa-ask:hover{color:#fff}
+.social-links{display:grid;gap:2px}
+.citem .social-links a{display:inline-flex;align-items:center;gap:11px;min-height:44px;font-size:17px}
+.social-ico{width:20px;height:20px;flex-shrink:0}
+footer li a.social-link{gap:9px}
+footer li a.social-link .social-ico{width:16px;height:16px}
+@media(max-width:820px){
+  .doc-grid{grid-template-columns:1fr}
+  body{padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:75;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(251,251,253,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.1);transition:transform .38s cubic-bezier(.28,.11,.32,1),opacity .3s}
+  .sticky-cta .btn{flex:1;min-width:0;min-height:50px;padding:12px 10px;gap:6px;font-size:15px;font-weight:600;white-space:nowrap}
+  .sticky-cta .btn svg{flex-shrink:0}
+  .sticky-cta .btn span{overflow:hidden;text-overflow:ellipsis}
+  .sticky-cta.is-hidden{transform:translateY(120%);opacity:0;pointer-events:none}
+  body.menu-open .sticky-cta{display:none}
+  body .wa-float{display:none}
+  body #backTop{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:640px){
+  body .hero{padding-top:32px}
+  body .hero h1{font-size:40px}
+  body .hero p.lead{margin-top:18px;font-size:17px;line-height:1.45}
+  body .hero-ctas{margin-top:24px}
+  .hero-btn{width:min(100%,340px)}
+  .doc-package{padding:34px 28px}
+  .doc-foot .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+@media print{.sticky-cta,.wa-float,#backTop{display:none!important}}
+
 /* ---------- Language selector ---------- */
 .lang-wrap{position:relative;flex-shrink:0}
 .lang-btn{background:none;border:none;font:inherit;font-size:13px;font-weight:500;letter-spacing:-.01em;color:rgba(29,29,31,.85);cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:8px 4px}
@@ -440,7 +491,7 @@ html[lang="ar"] body,html[lang="bn"] body,html[lang="th"] body{line-height:1.6}
   .sec-head{margin-bottom:44px}
   .grid3,.steps,.why-grid,.frow{grid-template-columns:1fr}
   .hero{padding-top:60px}
-  .hero-ctas{gap:8px 28px}
+  .hero-ctas{gap:12px}
   .pack-stage{margin-top:44px}
   .specs{margin-top:56px}
   .card{padding:32px 26px}
@@ -774,8 +825,8 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
     <h1>Goat Milk Powder<span class="dim">Wholesale Supplier for Importers &amp; Distributors</span></h1>
     <p class="lead">Whole and formulated goat milk powder in retail tins and sachet boxes, supplied from China through vetted partner dairy factories — with OEM private label and registration document support for the Philippines, Nigeria, Vietnam, Indonesia, Malaysia and the UAE.</p>
     <div class="hero-ctas">
-      <a class="link-cta" href="#contact">Get FOB Prices <span class="chev" aria-hidden="true">›</span></a>
-      <a class="link-cta" href="https://wa.me/8618089203525?text=Hello%20Shawn%2C%20I%27m%20interested%20in%20wholesale%20goat%20milk%20powder.%20Please%20send%20me%20your%20FOB%20prices%20and%20product%20details." target="_blank" rel="noopener">Chat on WhatsApp <span class="chev" aria-hidden="true">›</span></a>
+      <a class="btn btn-green hero-btn" href="#contact"><span>Get FOB Prices</span><span class="chev" aria-hidden="true">›</span></a>
+      <a class="btn btn-dark hero-btn" href="https://wa.me/8618089203525?text=Hello%20Shawn%2C%20I%27m%20interested%20in%20wholesale%20goat%20milk%20powder.%20Please%20send%20me%20your%20FOB%20prices%20and%20product%20details." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg><span>Chat on WhatsApp</span></a>
     </div>
     <p class="hero-note">B2B only. Tell us your country, target pack size and estimated quantity — we reply with pricing confirmed for your volume.</p>
   </div>
@@ -1070,6 +1121,26 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
         </ol>
       </div>
     </div>
+
+    <div class="doc-package reveal" id="documents">
+      <span class="eyebrow">Document package</span>
+      <h3>What we can prepare for your registration filing</h3>
+      <p class="doc-intro">Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.</p>
+      <div class="doc-grid">
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Factory business licence &amp; production permit</b><span>Copies available on request for importer review.</span></div></div>
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Product specification &amp; ingredient list</b><span>Prepared for the exact product and pack format quoted.</span></div></div>
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Nutrition facts table</b><span>Supplied for label preparation and registration review.</span></div></div>
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Certificate of Analysis (COA)</b><span>Batch test report available on request.</span></div></div>
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Certificate of Free Sale (CFS)</b><span>Assistance can be prepared where your market requires it.</span></div></div>
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Authorization letter</b><span>Support can be arranged for your local importer filing.</span></div></div>
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Label artwork review</b><span>Checked with you against the artwork used for registration.</span></div></div>
+        <div class="doc-item"><span class="doc-check" aria-hidden="true">✓</span><div><b>Packing &amp; shelf-life details</b><span>Confirmed in the quotation and document package for your order.</span></div></div>
+      </div>
+      <div class="doc-foot">
+        <p>Tell us your market and product, and we will confirm which documents can be prepared for your filing.</p>
+        <a class="wa-ask" href="https://wa.me/8618089203525?text=Hi%20Shawn%2C%20please%20confirm%20which%20registration%20documents%20you%20can%20prepare%20for%20goat%20milk%20powder%20in%20my%20market." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg><span>Ask on WhatsApp</span><span class="chev" aria-hidden="true">›</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1151,7 +1222,18 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
           <div class="field"><label for="f-company">Company</label><input id="f-company" autocomplete="organization" placeholder="Company name"></div>
         </div>
         <div class="frow">
-          <div class="field"><label for="f-country">Country *</label><input id="f-country" autocomplete="country-name" list="countryList" placeholder="e.g. Philippines"><datalist id="countryList"><option value="Philippines">Philippines</option><option value="Nigeria">Nigeria</option><option value="Vietnam">Vietnam</option><option value="Indonesia">Indonesia</option><option value="Malaysia">Malaysia</option><option value="UAE">UAE</option></datalist></div>
+          <div class="field"><label for="f-country">Country *</label>
+            <select id="f-country" autocomplete="country-name" aria-required="true">
+              <option value="" selected>Select your country</option>
+              <option value="Philippines">Philippines</option>
+              <option value="Nigeria">Nigeria</option>
+              <option value="Vietnam">Vietnam</option>
+              <option value="Indonesia">Indonesia</option>
+              <option value="Malaysia">Malaysia</option>
+              <option value="UAE">UAE</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@company.com"></div>
         </div>
         <div class="frow">
@@ -1168,7 +1250,18 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
           </div>
           <div class="field"><label for="f-qty">Estimated quantity</label><input id="f-qty" placeholder="e.g. 500 cartons / 1 × 20ft"></div>
         </div>
-        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" placeholder="Pack size, private label or neutral packing, destination port, target price — anything that helps us quote accurately."></textarea></div>
+        <div class="frow">
+          <div class="field"><label for="f-port">Destination port</label><input id="f-port" placeholder="e.g. Manila / Lagos / Ho Chi Minh City"></div>
+          <div class="field"><label for="f-packaging">Packaging</label>
+            <select id="f-packaging">
+              <option value="" selected>Select packaging</option>
+              <option value="Private label">Private label</option>
+              <option value="Neutral packaging">Neutral packaging</option>
+              <option value="Bulk">Bulk</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg">Message (optional)</label><textarea id="f-msg" placeholder="Pack size, target price or anything else that helps us quote accurately."></textarea></div>
         <div class="form-btns">
           <button type="button" class="btn btn-green" id="sendWhatsApp">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
@@ -1190,8 +1283,12 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
           <a href="mailto:shawnliu12339@gmail.com">shawnliu12339@gmail.com</a>
         </div>
         <div class="citem">
-          <b>Facebook</b>
-          <a href="https://www.facebook.com/shawn.sourcing.cn" target="_blank" rel="noopener">facebook.com/shawn.sourcing.cn</a>
+          <b>Follow us</b>
+          <div class="social-links">
+            <a href="https://www.facebook.com/shawn.sourcing.cn" target="_blank" rel="noopener"><svg class="social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.5v-7.2h2.42l.36-2.8H13.5V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.18-.11-2.16 0-3.64 1.32-3.64 3.74v2.02H8.15v2.8h2.43v7.2h2.92z"/></svg><span>Facebook · @shawn.sourcing.cn</span></a>
+            <a href="https://www.instagram.com/shawn.sourcing" target="_blank" rel="noopener"><svg class="social-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram · @shawn.sourcing</span></a>
+            <a href="https://www.tiktok.com/@shawn.sourcing.cn" target="_blank" rel="noopener"><svg class="social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.62 3c.38 2.02 1.78 3.62 3.88 3.94v3.04c-1.48.02-2.87-.47-3.88-1.31v6.53c0 3.42-2.48 5.8-5.72 5.8A5.62 5.62 0 0 1 5.2 15.3c0-3.2 2.62-5.72 5.92-5.5v3.12c-1.52-.31-2.8.8-2.8 2.38 0 1.4 1.12 2.52 2.52 2.52 1.52 0 2.66-1.2 2.66-2.9V3h3.12z"/></svg><span>TikTok · @shawn.sourcing.cn</span></a>
+          </div>
         </div>
         <div class="citem">
           <b>Location</b>
@@ -1220,6 +1317,7 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
           <li><a href="#products">Whole Goat Milk Powder</a></li>
           <li><a href="#products">Formulated Goat Milk Powder</a></li>
           <li><a href="#oem">OEM Private Label</a></li>
+          <li><a href="#documents">Document package</a></li>
           <li><a href="https://wa.me/8618089203525?text=Hi%20Shawn%2C%20I%27m%20interested%20in%20wholesale%20plush%20toys%20and%20apparel%20from%20China.%20Please%20send%20me%20your%20FOB%20prices%20and%20product%20details." target="_blank" rel="noopener">Plush Toys &amp; Apparel</a></li>
           <li><a href="#markets">Markets: PH · NG · VN · ID · MY · AE</a></li>
         </ul>
@@ -1229,7 +1327,9 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
         <ul>
           <li><a href="https://wa.me/8618089203525" target="_blank" rel="noopener">WhatsApp: +86 18089203525</a></li>
           <li><a href="mailto:shawnliu12339@gmail.com">shawnliu12339@gmail.com</a></li>
-          <li><a href="https://www.facebook.com/shawn.sourcing.cn" target="_blank" rel="noopener">Facebook Page</a></li>
+          <li><a class="social-link" href="https://www.facebook.com/shawn.sourcing.cn" target="_blank" rel="noopener"><svg class="social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.5v-7.2h2.42l.36-2.8H13.5V9.7c0-.81.23-1.36 1.4-1.36h1.5V5.85c-.26-.03-1.15-.11-2.18-.11-2.16 0-3.64 1.32-3.64 3.74v2.02H8.15v2.8h2.43v7.2h2.92z"/></svg><span>Facebook Page</span></a></li>
+          <li><a class="social-link" href="https://www.instagram.com/shawn.sourcing" target="_blank" rel="noopener"><svg class="social-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram · @shawn.sourcing</span></a></li>
+          <li><a class="social-link" href="https://www.tiktok.com/@shawn.sourcing.cn" target="_blank" rel="noopener"><svg class="social-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.62 3c.38 2.02 1.78 3.62 3.88 3.94v3.04c-1.48.02-2.87-.47-3.88-1.31v6.53c0 3.42-2.48 5.8-5.72 5.8A5.62 5.62 0 0 1 5.2 15.3c0-3.2 2.62-5.72 5.92-5.5v3.12c-1.52-.31-2.8.8-2.8 2.38 0 1.4 1.12 2.52 2.52 2.52 1.52 0 2.66-1.2 2.66-2.9V3h3.12z"/></svg><span>TikTok · @shawn.sourcing.cn</span></a></li>
           <li><a href="#contact">Send an inquiry</a></li>
         </ul>
       </div>
@@ -1246,6 +1346,11 @@ footer li a:hover{transform:translateX(3px);text-decoration:none}
 <a class="wa-float" href="https://wa.me/8618089203525?text=Hello%20Shawn%2C%20I%27m%20interested%20in%20wholesale%20goat%20milk%20powder.%20Please%20send%20me%20your%20FOB%20prices%20and%20product%20details." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
 </a>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn-green" href="https://wa.me/8618089203525?text=Hello%20Shawn%2C%20I%27m%20interested%20in%20wholesale%20goat%20milk%20powder.%20Please%20send%20me%20your%20FOB%20prices%20and%20product%20details." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg><span>Ask on WhatsApp</span></a>
+  <a class="btn btn-dark" href="#contact"><span>Send Inquiry</span></a>
+</div>
 
 <script>
 // Mobile menu
@@ -1306,6 +1411,8 @@ function buildInquiry() {
   if (field('f-country')) lines.push('Country: ' + field('f-country'));
   lines.push('Product: ' + document.getElementById('f-product').value);
   if (field('f-qty')) lines.push('Estimated quantity: ' + field('f-qty'));
+  if (field('f-port')) lines.push('Destination port: ' + field('f-port'));
+  if (field('f-packaging')) lines.push('Packaging: ' + field('f-packaging'));
   if (field('f-email')) lines.push('Email: ' + field('f-email'));
   if (field('f-msg')) lines.push('Message: ' + field('f-msg'));
   return lines.join('\n');
@@ -1339,6 +1446,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
 (function () {
   var T = {
   vi: {
+    "Select your country": "Chọn quốc gia của bạn",
+    "Destination port": "Cảng đích",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "Ví dụ: Manila / Lagos / TP. Hồ Chí Minh",
+    "Packaging": "Đóng gói",
+    "Select packaging": "Chọn hình thức đóng gói",
+    "Private label": "Nhãn riêng",
+    "Neutral packaging": "Bao bì trung tính",
+    "Bulk": "Bao bì lớn",
+    "Message (optional)": "Lời nhắn (không bắt buộc)",
+    "Pack size, target price or anything else that helps us quote accurately.": "Quy cách đóng gói, giá mục tiêu hoặc bất kỳ thông tin nào giúp chúng tôi báo giá chính xác.",
+    "Follow us": "Theo dõi chúng tôi",
+    "What we can prepare for your registration filing": "Chúng tôi có thể chuẩn bị gì cho hồ sơ đăng ký của bạn",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "Đăng ký do nhà nhập khẩu địa phương của bạn nắm giữ. Để hỗ trợ hồ sơ đó, các tài liệu nhà máy sau đây có thể được chuẩn bị hoặc cung cấp theo yêu cầu. Bộ hồ sơ cuối cùng phụ thuộc vào thị trường, sản phẩm và nhà máy đối tác của bạn, và được xác nhận trước khi bạn cam kết.",
+    "Factory business licence & production permit": "Giấy phép kinh doanh & giấy phép sản xuất của nhà máy",
+    "Copies available on request for importer review.": "Bản sao có sẵn theo yêu cầu để nhà nhập khẩu xem xét.",
+    "Product specification & ingredient list": "Thông số sản phẩm & danh sách thành phần",
+    "Prepared for the exact product and pack format quoted.": "Chuẩn bị đúng theo sản phẩm và định dạng đóng gói đã báo giá.",
+    "Nutrition facts table": "Bảng thành phần dinh dưỡng",
+    "Supplied for label preparation and registration review.": "Cung cấp cho việc chuẩn bị nhãn và xét duyệt đăng ký.",
+    "Certificate of Analysis (COA)": "Giấy chứng nhận phân tích (COA)",
+    "Batch test report available on request.": "Báo cáo kiểm nghiệm theo lô có sẵn theo yêu cầu.",
+    "Certificate of Free Sale (CFS)": "Giấy chứng nhận lưu hành tự do (CFS)",
+    "Assistance can be prepared where your market requires it.": "Có thể hỗ trợ chuẩn bị khi thị trường của bạn yêu cầu.",
+    "Authorization letter": "Thư ủy quyền",
+    "Support can be arranged for your local importer filing.": "Có thể sắp xếp hỗ trợ cho hồ sơ của nhà nhập khẩu địa phương.",
+    "Label artwork review": "Rà soát thiết kế nhãn",
+    "Checked with you against the artwork used for registration.": "Kiểm tra cùng bạn đối chiếu với mẫu thiết kế dùng để đăng ký.",
+    "Packing & shelf-life details": "Chi tiết đóng gói & hạn sử dụng",
+    "Confirmed in the quotation and document package for your order.": "Được xác nhận trong báo giá và bộ hồ sơ của đơn hàng.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "Hãy cho chúng tôi biết thị trường và sản phẩm của bạn, chúng tôi sẽ xác nhận những tài liệu nào có thể chuẩn bị cho hồ sơ của bạn.",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malaysia",
     "AE · UAE": "AE · UAE",
@@ -1558,6 +1695,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "Nhà cung cấp & bán sỉ — sản xuất bởi nhà máy đối tác · Chỉ bán B2B"
   },
   fil: {
+    "Select your country": "Piliin ang inyong bansa",
+    "Destination port": "Destination port",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "Hal. Manila / Lagos / Ho Chi Minh City",
+    "Packaging": "Packaging",
+    "Select packaging": "Piliin ang packaging",
+    "Private label": "Private label",
+    "Neutral packaging": "Neutral na packaging",
+    "Bulk": "Bulk",
+    "Message (optional)": "Mensahe (opsyonal)",
+    "Pack size, target price or anything else that helps us quote accurately.": "Laki ng pack, target na presyo o anumang makakatulong para makapag-quote kami nang tumpak.",
+    "Follow us": "I-follow kami",
+    "What we can prepare for your registration filing": "Ano ang maaari naming ihanda para sa inyong registration filing",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "Ang registration ay hawak ng inyong local importer. Para suportahan ang filing na iyon, ang mga sumusunod na dokumento ng pabrika ay maaaring ihanda o ibigay kapag hiniling. Ang pinal na set ng dokumento ay depende sa inyong market, produkto at partner factory, at kinukumpirma bago kayo mag-commit.",
+    "Factory business licence & production permit": "Business licence at production permit ng pabrika",
+    "Copies available on request for importer review.": "May kopya kapag hiniling para masuri ng importer.",
+    "Product specification & ingredient list": "Product specification at listahan ng sangkap",
+    "Prepared for the exact product and pack format quoted.": "Inihahanda para sa eksaktong produkto at pack format na na-quote.",
+    "Nutrition facts table": "Nutrition facts table",
+    "Supplied for label preparation and registration review.": "Ibinibigay para sa paghahanda ng label at registration review.",
+    "Certificate of Analysis (COA)": "Certificate of Analysis (COA)",
+    "Batch test report available on request.": "Batch test report na makukuha kapag hiniling.",
+    "Certificate of Free Sale (CFS)": "Certificate of Free Sale (CFS)",
+    "Assistance can be prepared where your market requires it.": "Maaaring maghanda ng tulong kung kinakailangan ng inyong market.",
+    "Authorization letter": "Authorization letter",
+    "Support can be arranged for your local importer filing.": "Maaaring ayusin ang suporta para sa filing ng inyong local importer.",
+    "Label artwork review": "Pagsusuri ng label artwork",
+    "Checked with you against the artwork used for registration.": "Sinusuri kasama ninyo laban sa artwork na ginamit sa registration.",
+    "Packing & shelf-life details": "Detalye ng packing at shelf life",
+    "Confirmed in the quotation and document package for your order.": "Kinukumpirma sa quotation at document package ng inyong order.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "Sabihin sa amin ang inyong market at produkto, at kukumpirmahin namin kung aling mga dokumento ang maaaring ihanda para sa inyong filing.",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malaysia",
     "AE · UAE": "AE · UAE",
@@ -1777,6 +1944,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "Supplier at wholesaler — production ng mga partner factory · B2B lang"
   },
   zh: {
+    "Select your country": "选择您的国家",
+    "Destination port": "目的港",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "例如：马尼拉 / 拉各斯 / 胡志明市",
+    "Packaging": "包装方式",
+    "Select packaging": "选择包装方式",
+    "Private label": "自有品牌贴牌",
+    "Neutral packaging": "中性包装",
+    "Bulk": "散装大包装",
+    "Message (optional)": "留言（选填）",
+    "Pack size, target price or anything else that helps us quote accurately.": "包装规格、目标价格，或其他有助于我们准确报价的信息。",
+    "Follow us": "关注我们",
+    "What we can prepare for your registration filing": "我们可为您的注册申报准备什么",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "注册由您当地的进口商持有。为支持申报，以下工厂文件可按要求准备或提供。最终文件清单取决于您的市场、产品和合作工厂，并在您下单前确认。",
+    "Factory business licence & production permit": "工厂营业执照与生产许可证",
+    "Copies available on request for importer review.": "可按要求提供复印件供进口商审核。",
+    "Product specification & ingredient list": "产品规格书与成分表",
+    "Prepared for the exact product and pack format quoted.": "按报价的确切产品和包装规格准备。",
+    "Nutrition facts table": "营养成分表",
+    "Supplied for label preparation and registration review.": "提供用于标签制作和注册审核。",
+    "Certificate of Analysis (COA)": "检测报告（COA）",
+    "Batch test report available on request.": "批次检测报告可按要求提供。",
+    "Certificate of Free Sale (CFS)": "自由销售证书（CFS）",
+    "Assistance can be prepared where your market requires it.": "如您的市场需要，可协助准备。",
+    "Authorization letter": "授权书（Authorization letter）",
+    "Support can be arranged for your local importer filing.": "可配合您当地进口商的申报提供支持。",
+    "Label artwork review": "标签稿审核",
+    "Checked with you against the artwork used for registration.": "与您一起核对用于注册的标签稿。",
+    "Packing & shelf-life details": "包装与保质期信息",
+    "Confirmed in the quotation and document package for your order.": "在报价和订单文件包中确认。",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "告诉我们您的市场和产品，我们会确认可为您的申报准备哪些文件。",
     "ID · Indonesia": "ID · 印度尼西亚",
     "MY · Malaysia": "MY · 马来西亚",
     "AE · UAE": "AE · 阿联酋",
@@ -1996,6 +2193,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "Supplier & wholesaler — production by partner factories · B2B only": "供应商与批发商——由合作工厂生产 · 仅限 B2B"
   },
   id: {
+    "Select your country": "Pilih negara Anda",
+    "Destination port": "Pelabuhan tujuan",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "Mis. Manila / Lagos / Ho Chi Minh City",
+    "Packaging": "Kemasan",
+    "Select packaging": "Pilih kemasan",
+    "Private label": "Label pribadi",
+    "Neutral packaging": "Kemasan netral",
+    "Bulk": "Curah / kemasan besar",
+    "Message (optional)": "Pesan (opsional)",
+    "Pack size, target price or anything else that helps us quote accurately.": "Ukuran kemasan, target harga, atau hal lain yang membantu kami memberi penawaran secara akurat.",
+    "Follow us": "Ikuti kami",
+    "What we can prepare for your registration filing": "Apa yang dapat kami siapkan untuk pengajuan registrasi Anda",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "Registrasi dipegang oleh importir lokal Anda. Untuk mendukung pengajuan tersebut, dokumen pabrik berikut dapat disiapkan atau disediakan atas permintaan. Set dokumen final bergantung pada pasar, produk, dan pabrik mitra Anda, dan dikonfirmasi sebelum Anda berkomitmen.",
+    "Factory business licence & production permit": "Izin usaha & izin produksi pabrik",
+    "Copies available on request for importer review.": "Salinan tersedia atas permintaan untuk ditinjau importir.",
+    "Product specification & ingredient list": "Spesifikasi produk & daftar bahan",
+    "Prepared for the exact product and pack format quoted.": "Disiapkan untuk produk dan format kemasan persis seperti yang ditawarkan.",
+    "Nutrition facts table": "Tabel informasi nilai gizi",
+    "Supplied for label preparation and registration review.": "Disediakan untuk persiapan label dan peninjauan registrasi.",
+    "Certificate of Analysis (COA)": "Sertifikat Analisis (COA)",
+    "Batch test report available on request.": "Laporan uji batch tersedia atas permintaan.",
+    "Certificate of Free Sale (CFS)": "Sertifikat Penjualan Bebas (CFS)",
+    "Assistance can be prepared where your market requires it.": "Bantuan dapat disiapkan jika pasar Anda memerlukannya.",
+    "Authorization letter": "Surat kuasa / otorisasi",
+    "Support can be arranged for your local importer filing.": "Dukungan dapat diatur untuk pengajuan importir lokal Anda.",
+    "Label artwork review": "Peninjauan desain label",
+    "Checked with you against the artwork used for registration.": "Dicek bersama Anda terhadap desain yang digunakan untuk registrasi.",
+    "Packing & shelf-life details": "Detail kemasan & masa simpan",
+    "Confirmed in the quotation and document package for your order.": "Dikonfirmasi dalam penawaran dan paket dokumen pesanan Anda.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "Beri tahu kami pasar dan produk Anda, dan kami akan mengonfirmasi dokumen mana yang dapat disiapkan untuk pengajuan Anda.",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malaysia",
     "AE · UAE": "AE · UEA",
@@ -2211,6 +2438,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"FAQ"
   },
   th: {
+    "Select your country": "เลือกประเทศของคุณ",
+    "Destination port": "ท่าเรือปลายทาง",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "เช่น มะนิลา / ลากอส / โฮจิมินห์ซิตี้",
+    "Packaging": "รูปแบบบรรจุภัณฑ์",
+    "Select packaging": "เลือกรูปแบบบรรจุภัณฑ์",
+    "Private label": "ฉลากแบรนด์ของคุณเอง",
+    "Neutral packaging": "บรรจุภัณฑ์กลาง (ไม่มีแบรนด์)",
+    "Bulk": "บรรจุภัณฑ์ขนาดใหญ่",
+    "Message (optional)": "ข้อความ (ไม่บังคับ)",
+    "Pack size, target price or anything else that helps us quote accurately.": "ขนาดบรรจุ ราคาเป้าหมาย หรือข้อมูลอื่นที่ช่วยให้เราเสนอราคาได้แม่นยำ",
+    "Follow us": "ติดตามเรา",
+    "What we can prepare for your registration filing": "สิ่งที่เราเตรียมให้สำหรับการยื่นจดทะเบียนของคุณ",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "การจดทะเบียนถือครองโดยผู้นำเข้าท้องถิ่นของคุณ เพื่อสนับสนุนการยื่นดังกล่าว เอกสารโรงงานต่อไปนี้สามารถจัดเตรียมหรือจัดให้ได้ตามคำขอ ชุดเอกสารสุดท้ายขึ้นอยู่กับตลาด สินค้า และโรงงานพันธมิตรของคุณ และจะยืนยันก่อนที่คุณจะตัดสินใจสั่งซื้อ",
+    "Factory business licence & production permit": "ใบอนุญาตประกอบธุรกิจและใบอนุญาตผลิตของโรงงาน",
+    "Copies available on request for importer review.": "มีสำเนาให้ตามคำขอเพื่อให้ผู้นำเข้าตรวจสอบ",
+    "Product specification & ingredient list": "ข้อกำหนดผลิตภัณฑ์และรายการส่วนผสม",
+    "Prepared for the exact product and pack format quoted.": "จัดเตรียมให้ตรงตามสินค้าและรูปแบบบรรจุภัณฑ์ที่เสนอราคา",
+    "Nutrition facts table": "ตารางข้อมูลโภชนาการ",
+    "Supplied for label preparation and registration review.": "จัดให้สำหรับการจัดทำฉลากและการตรวจสอบการจดทะเบียน",
+    "Certificate of Analysis (COA)": "ใบรับรองผลการวิเคราะห์ (COA)",
+    "Batch test report available on request.": "รายงานผลทดสอบรายล็อต มีให้ตามคำขอ",
+    "Certificate of Free Sale (CFS)": "ใบรับรองการจำหน่ายอย่างเสรี (CFS)",
+    "Assistance can be prepared where your market requires it.": "สามารถช่วยจัดเตรียมได้หากตลาดของคุณต้องการ",
+    "Authorization letter": "หนังสือมอบอำนาจ",
+    "Support can be arranged for your local importer filing.": "สามารถจัดเตรียมการสนับสนุนสำหรับการยื่นของผู้นำเข้าท้องถิ่นของคุณ",
+    "Label artwork review": "การตรวจสอบแบบฉลาก",
+    "Checked with you against the artwork used for registration.": "ตรวจสอบร่วมกับคุณเทียบกับแบบที่ใช้จดทะเบียน",
+    "Packing & shelf-life details": "รายละเอียดบรรจุภัณฑ์และอายุการเก็บรักษา",
+    "Confirmed in the quotation and document package for your order.": "ยืนยันในใบเสนอราคาและชุดเอกสารของคำสั่งซื้อของคุณ",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "บอกตลาดและสินค้าของคุณให้เราทราบ แล้วเราจะยืนยันว่าเอกสารใดสามารถจัดเตรียมสำหรับการยื่นของคุณได้",
     "ID · Indonesia": "ID · อินโดนีเซีย",
     "MY · Malaysia": "MY · มาเลเซีย",
     "AE · UAE": "AE · สหรัฐอาหรับเอมิเรตส์",
@@ -2426,6 +2683,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"คำถามที่พบบ่อย"
   },
   ar: {
+    "Select your country": "اختر بلدك",
+    "Destination port": "ميناء الوجهة",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "مثال: مانيلا / لاغوس / مدينة هو تشي منه",
+    "Packaging": "التغليف",
+    "Select packaging": "اختر التغليف",
+    "Private label": "علامة خاصة",
+    "Neutral packaging": "تغليف محايد",
+    "Bulk": "عبوات كبيرة",
+    "Message (optional)": "رسالة (اختياري)",
+    "Pack size, target price or anything else that helps us quote accurately.": "حجم العبوة أو السعر المستهدف أو أي معلومة تساعدنا على تقديم عرض سعر دقيق.",
+    "Follow us": "تابعنا",
+    "What we can prepare for your registration filing": "ما يمكننا تجهيزه لطلب التسجيل الخاص بك",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "يحتفظ المستورد المحلي لديك بالتسجيل. ولدعم ذلك الطلب، يمكن تجهيز مستندات المصنع التالية أو إتاحتها عند الطلب. تعتمد مجموعة المستندات النهائية على سوقك ومنتجك والمصنع الشريك، ويتم تأكيدها قبل أن تلتزم.",
+    "Factory business licence & production permit": "رخصة عمل المصنع وتصريح الإنتاج",
+    "Copies available on request for importer review.": "تتوفر نسخ عند الطلب لمراجعة المستورد.",
+    "Product specification & ingredient list": "مواصفات المنتج وقائمة المكونات",
+    "Prepared for the exact product and pack format quoted.": "تُجهَّز للمنتج وشكل العبوة المحددين في عرض السعر.",
+    "Nutrition facts table": "جدول الحقائق الغذائية",
+    "Supplied for label preparation and registration review.": "يُقدَّم لإعداد الملصق ومراجعة التسجيل.",
+    "Certificate of Analysis (COA)": "شهادة التحليل (COA)",
+    "Batch test report available on request.": "تقرير اختبار الدفعة متاح عند الطلب.",
+    "Certificate of Free Sale (CFS)": "شهادة البيع الحر (CFS)",
+    "Assistance can be prepared where your market requires it.": "يمكن تجهيز المساعدة عندما يتطلبها سوقك.",
+    "Authorization letter": "خطاب التفويض",
+    "Support can be arranged for your local importer filing.": "يمكن ترتيب الدعم لطلب المستورد المحلي لديك.",
+    "Label artwork review": "مراجعة تصميم الملصق",
+    "Checked with you against the artwork used for registration.": "يُراجَع معك مقابل التصميم المستخدم للتسجيل.",
+    "Packing & shelf-life details": "تفاصيل التغليف وفترة الصلاحية",
+    "Confirmed in the quotation and document package for your order.": "تُؤكَّد في عرض السعر وحزمة مستندات طلبك.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "أخبرنا بسوقك ومنتجك، وسنؤكد المستندات التي يمكن تجهيزها لطلبك.",
     "ID · Indonesia": "ID · إندونيسيا",
     "MY · Malaysia": "MY · ماليزيا",
     "AE · UAE": "AE · الإمارات",
@@ -2641,6 +2928,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"الأسئلة الشائعة"
   },
   bn: {
+    "Select your country": "আপনার দেশ নির্বাচন করুন",
+    "Destination port": "গন্তব্য বন্দর",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "যেমন: ম্যানিলা / লাগোস / হো চি মিন সিটি",
+    "Packaging": "প্যাকেজিং",
+    "Select packaging": "প্যাকেজিং নির্বাচন করুন",
+    "Private label": "প্রাইভেট লেবেল",
+    "Neutral packaging": "নিরপেক্ষ প্যাকেজিং",
+    "Bulk": "বাল্ক প্যাক",
+    "Message (optional)": "বার্তা (ঐচ্ছিক)",
+    "Pack size, target price or anything else that helps us quote accurately.": "প্যাকের আকার, লক্ষ্য মূল্য বা সঠিক কোট দিতে সাহায্য করে এমন যেকোনো তথ্য।",
+    "Follow us": "আমাদের ফলো করুন",
+    "What we can prepare for your registration filing": "আপনার রেজিস্ট্রেশন ফাইলিংয়ের জন্য আমরা যা প্রস্তুত করতে পারি",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "রেজিস্ট্রেশন আপনার স্থানীয় আমদানিকারকের কাছে থাকে। সেই ফাইলিংয়ে সহায়তার জন্য নিম্নলিখিত কারখানার নথি অনুরোধে প্রস্তুত করা বা উপলব্ধ করা যেতে পারে। চূড়ান্ত নথির সেট আপনার বাজার, পণ্য এবং পার্টনার কারখানার ওপর নির্ভর করে এবং আপনি প্রতিশ্রুতিবদ্ধ হওয়ার আগেই নিশ্চিত করা হয়।",
+    "Factory business licence & production permit": "কারখানার ব্যবসায়িক লাইসেন্স ও উৎপাদন অনুমতি",
+    "Copies available on request for importer review.": "আমদানিকারকের পর্যালোচনার জন্য অনুরোধে কপি পাওয়া যায়।",
+    "Product specification & ingredient list": "পণ্যের স্পেসিফিকেশন ও উপাদানের তালিকা",
+    "Prepared for the exact product and pack format quoted.": "কোট করা নির্দিষ্ট পণ্য ও প্যাক ফরম্যাটের জন্য প্রস্তুত করা হয়।",
+    "Nutrition facts table": "পুষ্টিগুণের তালিকা",
+    "Supplied for label preparation and registration review.": "লেবেল প্রস্তুতি ও রেজিস্ট্রেশন পর্যালোচনার জন্য সরবরাহ করা হয়।",
+    "Certificate of Analysis (COA)": "বিশ্লেষণের সনদ (COA)",
+    "Batch test report available on request.": "ব্যাচ পরীক্ষার রিপোর্ট অনুরোধে পাওয়া যায়।",
+    "Certificate of Free Sale (CFS)": "মুক্ত বিক্রয়ের সনদ (CFS)",
+    "Assistance can be prepared where your market requires it.": "আপনার বাজারে প্রয়োজন হলে সহায়তা প্রস্তুত করা যেতে পারে।",
+    "Authorization letter": "অনুমোদনপত্র",
+    "Support can be arranged for your local importer filing.": "আপনার স্থানীয় আমদানিকারকের ফাইলিংয়ের জন্য সহায়তার ব্যবস্থা করা যেতে পারে।",
+    "Label artwork review": "লেবেল আর্টওয়ার্ক পর্যালোচনা",
+    "Checked with you against the artwork used for registration.": "রেজিস্ট্রেশনে ব্যবহৃত আর্টওয়ার্কের সঙ্গে মিলিয়ে আপনার সঙ্গে যাচাই করা হয়।",
+    "Packing & shelf-life details": "প্যাকিং ও শেলফ-লাইফের বিবরণ",
+    "Confirmed in the quotation and document package for your order.": "আপনার অর্ডারের কোটেশন ও নথির প্যাকেজে নিশ্চিত করা হয়।",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "আপনার বাজার ও পণ্য আমাদের জানান, আমরা নিশ্চিত করব আপনার ফাইলিংয়ের জন্য কোন নথি প্রস্তুত করা যেতে পারে।",
     "ID · Indonesia": "ID · ইন্দোনেশিয়া",
     "MY · Malaysia": "MY · মালয়েশিয়া",
     "AE · UAE": "AE · সংযুক্ত আরব আমিরাত",
@@ -2856,6 +3173,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"সাধারণ প্রশ্ন"
   },
   es: {
+    "Select your country": "Seleccione su país",
+    "Destination port": "Puerto de destino",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "Ej.: Manila / Lagos / Ciudad Ho Chi Minh",
+    "Packaging": "Embalaje",
+    "Select packaging": "Seleccione el embalaje",
+    "Private label": "Marca privada",
+    "Neutral packaging": "Embalaje neutro",
+    "Bulk": "A granel / envase grande",
+    "Message (optional)": "Mensaje (opcional)",
+    "Pack size, target price or anything else that helps us quote accurately.": "Tamaño del envase, precio objetivo o cualquier dato que nos ayude a cotizar con precisión.",
+    "Follow us": "Síganos",
+    "What we can prepare for your registration filing": "Qué podemos preparar para su registro",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "El registro lo mantiene su importador local. Para apoyar ese trámite, los siguientes documentos de fábrica pueden prepararse o ponerse a disposición bajo solicitud. El conjunto final de documentos depende de su mercado, producto y fábrica asociada, y se confirma antes de que se comprometa.",
+    "Factory business licence & production permit": "Licencia comercial y permiso de producción de la fábrica",
+    "Copies available on request for importer review.": "Copias disponibles bajo solicitud para revisión del importador.",
+    "Product specification & ingredient list": "Especificación del producto y lista de ingredientes",
+    "Prepared for the exact product and pack format quoted.": "Preparada para el producto y formato de envase exactos cotizados.",
+    "Nutrition facts table": "Tabla de información nutricional",
+    "Supplied for label preparation and registration review.": "Se suministra para preparar la etiqueta y revisar el registro.",
+    "Certificate of Analysis (COA)": "Certificado de Análisis (COA)",
+    "Batch test report available on request.": "Informe de pruebas por lote disponible bajo solicitud.",
+    "Certificate of Free Sale (CFS)": "Certificado de Libre Venta (CFS)",
+    "Assistance can be prepared where your market requires it.": "Se puede preparar asistencia cuando su mercado lo requiera.",
+    "Authorization letter": "Carta de autorización",
+    "Support can be arranged for your local importer filing.": "Se puede organizar apoyo para el trámite de su importador local.",
+    "Label artwork review": "Revisión del diseño de etiqueta",
+    "Checked with you against the artwork used for registration.": "Se verifica con usted frente al diseño usado para el registro.",
+    "Packing & shelf-life details": "Detalles de embalaje y vida útil",
+    "Confirmed in the quotation and document package for your order.": "Se confirman en la cotización y el paquete de documentos de su pedido.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "Díganos su mercado y producto, y confirmaremos qué documentos pueden prepararse para su trámite.",
     "ID · Indonesia": "ID · Indonesia",
     "MY · Malaysia": "MY · Malasia",
     "AE · UAE": "AE · EAU",
@@ -3071,6 +3418,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"Preguntas frecuentes"
   },
   pt: {
+    "Select your country": "Selecione o seu país",
+    "Destination port": "Porto de destino",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "Ex.: Manila / Lagos / Cidade de Ho Chi Minh",
+    "Packaging": "Embalagem",
+    "Select packaging": "Selecione a embalagem",
+    "Private label": "Marca própria",
+    "Neutral packaging": "Embalagem neutra",
+    "Bulk": "A granel / embalagem grande",
+    "Message (optional)": "Mensagem (opcional)",
+    "Pack size, target price or anything else that helps us quote accurately.": "Tamanho da embalagem, preço-alvo ou qualquer informação que nos ajude a cotar com precisão.",
+    "Follow us": "Siga-nos",
+    "What we can prepare for your registration filing": "O que podemos preparar para o seu registro",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "O registro é mantido pelo seu importador local. Para apoiar esse processo, os seguintes documentos da fábrica podem ser preparados ou disponibilizados mediante solicitação. O conjunto final de documentos depende do seu mercado, produto e fábrica parceira, e é confirmado antes do seu compromisso.",
+    "Factory business licence & production permit": "Licença comercial e autorização de produção da fábrica",
+    "Copies available on request for importer review.": "Cópias disponíveis mediante solicitação para análise do importador.",
+    "Product specification & ingredient list": "Especificação do produto e lista de ingredientes",
+    "Prepared for the exact product and pack format quoted.": "Preparada para o produto e formato de embalagem exatos cotados.",
+    "Nutrition facts table": "Tabela de informações nutricionais",
+    "Supplied for label preparation and registration review.": "Fornecida para preparação do rótulo e análise do registro.",
+    "Certificate of Analysis (COA)": "Certificado de Análise (COA)",
+    "Batch test report available on request.": "Relatório de testes por lote disponível mediante solicitação.",
+    "Certificate of Free Sale (CFS)": "Certificado de Livre Venda (CFS)",
+    "Assistance can be prepared where your market requires it.": "A assistência pode ser preparada quando o seu mercado exigir.",
+    "Authorization letter": "Carta de autorização",
+    "Support can be arranged for your local importer filing.": "O apoio pode ser organizado para o processo do seu importador local.",
+    "Label artwork review": "Revisão da arte do rótulo",
+    "Checked with you against the artwork used for registration.": "Verificada com você em relação à arte usada no registro.",
+    "Packing & shelf-life details": "Detalhes de embalagem e validade",
+    "Confirmed in the quotation and document package for your order.": "Confirmados na cotação e no pacote de documentos do seu pedido.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "Informe o seu mercado e produto, e confirmaremos quais documentos podem ser preparados para o seu processo.",
     "ID · Indonesia": "ID · Indonésia",
     "MY · Malaysia": "MY · Malásia",
     "AE · UAE": "AE · EAU",
@@ -3286,6 +3663,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"Perguntas frequentes"
   },
   fr: {
+    "Select your country": "Sélectionnez votre pays",
+    "Destination port": "Port de destination",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "Ex. : Manille / Lagos / Hô Chi Minh-Ville",
+    "Packaging": "Emballage",
+    "Select packaging": "Sélectionnez l'emballage",
+    "Private label": "Marque privée",
+    "Neutral packaging": "Emballage neutre",
+    "Bulk": "Vrac / grand conditionnement",
+    "Message (optional)": "Message (facultatif)",
+    "Pack size, target price or anything else that helps us quote accurately.": "Format d'emballage, prix cible ou toute information nous aidant à chiffrer précisément.",
+    "Follow us": "Suivez-nous",
+    "What we can prepare for your registration filing": "Ce que nous pouvons préparer pour votre dossier d'enregistrement",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "L'enregistrement est détenu par votre importateur local. Pour appuyer ce dossier, les documents d'usine suivants peuvent être préparés ou mis à disposition sur demande. L'ensemble final de documents dépend de votre marché, de votre produit et de l'usine partenaire, et il est confirmé avant votre engagement.",
+    "Factory business licence & production permit": "Licence commerciale et permis de production de l'usine",
+    "Copies available on request for importer review.": "Copies disponibles sur demande pour examen par l'importateur.",
+    "Product specification & ingredient list": "Spécification du produit et liste des ingrédients",
+    "Prepared for the exact product and pack format quoted.": "Préparée pour le produit et le format d'emballage exacts chiffrés.",
+    "Nutrition facts table": "Tableau des valeurs nutritionnelles",
+    "Supplied for label preparation and registration review.": "Fourni pour la préparation de l'étiquette et l'examen de l'enregistrement.",
+    "Certificate of Analysis (COA)": "Certificat d'analyse (COA)",
+    "Batch test report available on request.": "Rapport de test par lot disponible sur demande.",
+    "Certificate of Free Sale (CFS)": "Certificat de libre vente (CFS)",
+    "Assistance can be prepared where your market requires it.": "Une assistance peut être préparée lorsque votre marché l'exige.",
+    "Authorization letter": "Lettre d'autorisation",
+    "Support can be arranged for your local importer filing.": "Un appui peut être organisé pour le dossier de votre importateur local.",
+    "Label artwork review": "Relecture du visuel d'étiquette",
+    "Checked with you against the artwork used for registration.": "Vérifié avec vous par rapport au visuel utilisé pour l'enregistrement.",
+    "Packing & shelf-life details": "Détails d'emballage et de durée de conservation",
+    "Confirmed in the quotation and document package for your order.": "Confirmés dans le devis et le dossier documentaire de votre commande.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "Indiquez-nous votre marché et votre produit, et nous confirmerons les documents pouvant être préparés pour votre dossier.",
     "ID · Indonesia": "ID · Indonésie",
     "MY · Malaysia": "MY · Malaisie",
     "AE · UAE": "AE · EAU",
@@ -3501,6 +3908,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"FAQ"
   },
   ja: {
+    "Select your country": "国を選択してください",
+    "Destination port": "仕向港",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "例：マニラ / ラゴス / ホーチミン市",
+    "Packaging": "包装形態",
+    "Select packaging": "包装形態を選択してください",
+    "Private label": "プライベートラベル",
+    "Neutral packaging": "中立包装（ノーブランド）",
+    "Bulk": "バルク包装",
+    "Message (optional)": "メッセージ（任意）",
+    "Pack size, target price or anything else that helps us quote accurately.": "包装サイズ、目標価格など、正確なお見積もりに役立つ情報をご記入ください。",
+    "Follow us": "フォローする",
+    "What we can prepare for your registration filing": "登録申請に向けて準備できるもの",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "登録は現地の輸入者が保持します。その申請を支援するため、以下の工場書類を準備またはご要望に応じて提供できます。最終的な書類一式は市場・製品・提携工場によって異なり、ご発注前に確認します。",
+    "Factory business licence & production permit": "工場の営業許可証と生産許可証",
+    "Copies available on request for importer review.": "輸入者の確認用に、ご要望に応じて写しを提供できます。",
+    "Product specification & ingredient list": "製品仕様書と原材料リスト",
+    "Prepared for the exact product and pack format quoted.": "お見積もりした製品と包装形態に合わせて準備します。",
+    "Nutrition facts table": "栄養成分表示表",
+    "Supplied for label preparation and registration review.": "ラベル作成と登録審査のために提供します。",
+    "Certificate of Analysis (COA)": "分析証明書（COA）",
+    "Batch test report available on request.": "ロット検査報告書をご要望に応じて提供できます。",
+    "Certificate of Free Sale (CFS)": "自由販売証明書（CFS）",
+    "Assistance can be prepared where your market requires it.": "市場で必要な場合、取得支援を準備できます。",
+    "Authorization letter": "委任状（Authorization letter）",
+    "Support can be arranged for your local importer filing.": "現地輸入者の申請に向けた支援を手配できます。",
+    "Label artwork review": "ラベルデザインの確認",
+    "Checked with you against the artwork used for registration.": "登録に使用するデザインと照らして一緒に確認します。",
+    "Packing & shelf-life details": "包装と賞味期限の詳細",
+    "Confirmed in the quotation and document package for your order.": "お見積もりと注文書類一式で確認します。",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "市場と製品をお知らせください。申請に向けて準備できる書類を確認します。",
     "ID · Indonesia": "ID · インドネシア",
     "MY · Malaysia": "MY · マレーシア",
     "AE · UAE": "AE · UAE",
@@ -3716,6 +4153,36 @@ document.getElementById('sendEmail').addEventListener('click', function () {
     "FAQ":"よくある質問"
   },
   ko: {
+    "Select your country": "국가를 선택하세요",
+    "Destination port": "도착항",
+    "e.g. Manila / Lagos / Ho Chi Minh City": "예: 마닐라 / 라고스 / 호찌민시",
+    "Packaging": "포장 형태",
+    "Select packaging": "포장 형태를 선택하세요",
+    "Private label": "자체 브랜드(프라이빗 라벨)",
+    "Neutral packaging": "중립 포장",
+    "Bulk": "벌크 포장",
+    "Message (optional)": "메시지(선택 사항)",
+    "Pack size, target price or anything else that helps us quote accurately.": "포장 규격, 목표 가격 등 정확한 견적에 도움이 되는 정보를 적어 주세요.",
+    "Follow us": "팔로우하기",
+    "What we can prepare for your registration filing": "등록 신청을 위해 준비할 수 있는 서류",
+    "Registration is held by your local importer. To support that filing, the following factory documents can be prepared or made available on request. The final document set depends on your market, product and partner factory, and is confirmed before you commit.": "등록은 현지 수입업체가 보유합니다. 해당 신청을 지원하기 위해 아래 공장 서류를 준비하거나 요청 시 제공할 수 있습니다. 최종 서류 구성은 시장, 제품, 파트너 공장에 따라 달라지며, 확정 전에 확인해 드립니다.",
+    "Factory business licence & production permit": "공장 사업자등록증 및 생산 허가증",
+    "Copies available on request for importer review.": "수입업체 검토용 사본을 요청 시 제공합니다.",
+    "Product specification & ingredient list": "제품 사양서 및 원재료 목록",
+    "Prepared for the exact product and pack format quoted.": "견적한 제품과 포장 형태에 맞춰 준비합니다.",
+    "Nutrition facts table": "영양성분표",
+    "Supplied for label preparation and registration review.": "라벨 제작과 등록 심사를 위해 제공합니다.",
+    "Certificate of Analysis (COA)": "시험성적서(COA)",
+    "Batch test report available on request.": "배치 시험 보고서를 요청 시 제공합니다.",
+    "Certificate of Free Sale (CFS)": "자유판매증명서(CFS)",
+    "Assistance can be prepared where your market requires it.": "시장에서 요구하는 경우 발급 지원을 준비할 수 있습니다.",
+    "Authorization letter": "위임장(Authorization letter)",
+    "Support can be arranged for your local importer filing.": "현지 수입업체 신청을 위한 지원을 마련할 수 있습니다.",
+    "Label artwork review": "라벨 디자인 검토",
+    "Checked with you against the artwork used for registration.": "등록에 사용하는 디자인과 대조해 함께 확인합니다.",
+    "Packing & shelf-life details": "포장 및 유통기한 상세",
+    "Confirmed in the quotation and document package for your order.": "견적서와 주문 서류 패키지에서 확인합니다.",
+    "Tell us your market and product, and we will confirm which documents can be prepared for your filing.": "시장과 제품을 알려 주시면 신청을 위해 준비할 수 있는 서류를 확인해 드립니다.",
     "ID · Indonesia": "ID · 인도네시아",
     "MY · Malaysia": "MY · 말레이시아",
     "AE · UAE": "AE · UAE",
@@ -4085,6 +4552,25 @@ document.getElementById('sendEmail').addEventListener('click', function () {
   window.addEventListener('scroll', requestRender, { passive: true });
   window.addEventListener('resize', requestRender);
   render();
+
+  var stickyCta = document.getElementById('stickyCta');
+  var contactSec = document.getElementById('contact');
+  var heroCtas = document.querySelector('.hero-ctas');
+  if (stickyCta && 'IntersectionObserver' in window) {
+    var heroCtasVisible = true, contactVisible = false;
+    var syncSticky = function () {
+      stickyCta.classList.toggle('is-hidden', contactVisible);
+    };
+    if (heroCtas) new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { heroCtasVisible = e.isIntersecting; });
+      syncSticky();
+    }, { threshold: 0.2 }).observe(heroCtas);
+    if (contactSec) new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { contactVisible = e.isIntersecting; });
+      syncSticky();
+    }, { threshold: 0.06 }).observe(contactSec);
+    syncSticky();
+  }
 
   backTop.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
